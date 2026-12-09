@@ -1,0 +1,14 @@
+﻿publication,approche,entree,sortie,representationDiscutee,page
+P01,,,,Graphe moléculaire 2D,9
+P01,,,,Chaîne SMILES,9
+P09,,,,Chaîne SMILES,7
+P09,,,,Graphe moléculaire 2D,7
+P11,Apprentissage par renforcement,,,Graphe moléculaire 2D,6
+P12,Modèle de diffusion équivariant,,,Nuage de points atomiques 3D,1
+P13,Apprentissage par renforcement,,,Chaîne SMILES,1
+P15,Autoencodeur à espace latent continu,Chaîne SMILES,Représentation vectorielle continue,,2
+P16,,,,Graphe moléculaire 2D,2
+P17,Apprentissage par renforcement,,,Graphe moléculaire 2D,2
+P19,Modèle de diffusion équivariant,,,Nuage de points atomiques 3D,2
+P20,Modèle de diffusion équivariant,,,Nuage de points atomiques 3D,7
+P22,Apprentissage par renforcement,,,Chaîne SMILES,28

@@ -1,0 +1,26 @@
+@prefix dd: <https://example.org/ia03/conception#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Contraintes de qualité des données ; les domaines OWL ne sont pas des validations.
+dd:ConstatForme a sh:NodeShape ;
+    sh:targetClass dd:ConstatBibliographique ;
+    sh:property [ sh:path dd:source ; sh:class dd:Publication ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dd:pagePDF ; sh:datatype xsd:integer ; sh:minInclusive 1 ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dd:idPassage ; sh:datatype xsd:string ; sh:minLength 1 ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dd:citation ; sh:datatype xsd:string ; sh:minLength 1 ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path rdfs:comment ; sh:minLength 1 ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dd:approche ; sh:class dd:ApprocheIA ] ;
+    sh:property [ sh:path dd:tache ; sh:class dd:TacheConception ] ;
+    sh:property [ sh:path dd:entree ; sh:class dd:RepresentationMoleculaire ] ;
+    sh:property [ sh:path dd:sortie ; sh:class dd:RepresentationMoleculaire ] ;
+    sh:property [ sh:path dd:discuteRepresentation ; sh:class dd:RepresentationMoleculaire ] ;
+    sh:property [ sh:path dd:ressourceEvaluation ; sh:class dd:RessourceEvaluation ] ;
+    sh:property [ sh:path dd:critere ; sh:class dd:CritereEvaluation ] ;
+    sh:property [ sh:path dd:limite ; sh:class dd:Limite ] .
+
+dd:PublicationForme a sh:NodeShape ;
+    sh:targetClass dd:Publication ;
+    sh:property [ sh:path dd:annee ; sh:datatype xsd:integer ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dd:fichierPDF ; sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ] .

@@ -1,0 +1,15 @@
+﻿publication,annee,approche,principe,tache,page
+P15,2018,Autoencodeur à espace latent continu,Paire de réseaux profonds formant un autoencodeur avec espace latent continu,Optimisation moléculaire,2
+P17,2018,Apprentissage par renforcement,Modèle génératif implicite de type GAN sur graphes couplé à un objectif RL,Optimisation moléculaire,2
+P18,2019,Apprentissage par renforcement,Apprentissage par renforcement profond multi-objectif (MolDQN) intégrant des connaissances chimiques,Optimisation moléculaire,1
+P22,2020,Apprentissage par renforcement,Procédure d'échantillonnage modifiée avec RNN opérant sur des SMILES et apprentissage par renforcement,Conception sous contrainte d'échafaudage,28
+P22,2020,Apprentissage par renforcement,Procédure d'échantillonnage modifiée avec RNN opérant sur des SMILES et apprentissage par renforcement,Optimisation moléculaire,28
+P11,2023,Apprentissage par renforcement,Méthode de gradient de politique associant Graph Transformer et fonctions de score,Conception sous contrainte d'échafaudage,6
+P19,2023,Modèle de diffusion équivariant,Diffusion 3D équivariante conjointe sur coordonnées cartésiennes continues et types d'atomes discrets,Conception de novo,2
+P10,2024,Apprentissage par renforcement,Apprentissage par renforcement étagé (staged learning) avec paramètres variables,Optimisation moléculaire,5
+P12,2024,Modèle de diffusion équivariant,Modèle de diffusion conditionnel 3D équivariant SE(3),Conception de novo,1
+P13,2024,Apprentissage par renforcement,Modèles génératifs fondés sur SMILES couplés à l'apprentissage par renforcement,Conception de novo,1
+P13,2024,Apprentissage par renforcement,Modèles génératifs fondés sur SMILES couplés à l'apprentissage par renforcement,Optimisation moléculaire,1
+P14,2024,Modèle de langage chimique,Modèle de langage chimique conscient de la cible (TamGen),Conception de novo,7
+P20,2024,Modèle de diffusion équivariant,Modèle de diffusion conditionnelle équivariante E(3) sur nuages de points 3D,Conception de linkers,7
+P32,2025,Apprentissage par renforcement,Ajustement itératif des propriétés moléculaires par renforcement,Optimisation moléculaire,15

@@ -1,0 +1,14 @@
+31 PDF : empreintes et pagination vérifiées.
+29 constats : passages, offsets, citations et provenance vérifiés dans les PDF.
+SHACL conforme ; contrôle négatif sans source refusé.
+Inférence OWL 2 RL depuis la portée de source vérifiée ; catégories disjointes sans recoupement.
+01-approches-taches.rq : 14 lignes.
+02-representations.rq : 13 lignes.
+03-applications.rq : 9 lignes.
+04-limites-evaluation.rq : 16 lignes.
+05-chronologie-diffusion.rq : 3 lignes.
+scenario-01-conception-3d.rq : 3 lignes.
+scenario-02-validation-experimentale.rq : 4 lignes.
+797 triplets ; résultats SPARQL dans resultats/sparql/.
+Une absence dans ce graphe signifie non documenté ici, pas impossible dans le monde.
+Le brouillon technique ne constitue pas une validation scientifique humaine.

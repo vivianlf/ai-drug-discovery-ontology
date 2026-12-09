@@ -1,0 +1,23 @@
+flowchart LR
+    C_P12_1["C_P12_1 — P12 · PDF p. 1 · évaluation informatique"]
+    C_P19_1["C_P19_1 — P19 · PDF p. 2 · évaluation informatique"]
+    C_P20_1["C_P20_1 — P20 · PDF p. 7 · évaluation informatique"]
+    ConceptionDeNovo["Conception de novo"]
+    ConceptionLinker["Conception de linkers"]
+    ModeleDiffusionEquivariant["Modèle de diffusion équivariant"]
+    NuagePoints3D["Nuage de points atomiques 3D"]
+    P12["DiffSBDD"]
+    P19["TargetDiff"]
+    P20["DiffLinker"]
+    C_P12_1 -->|approche| ModeleDiffusionEquivariant
+    C_P12_1 -->|discuteRepresentation| NuagePoints3D
+    C_P12_1 -->|source| P12
+    C_P12_1 -->|tache| ConceptionDeNovo
+    C_P19_1 -->|approche| ModeleDiffusionEquivariant
+    C_P19_1 -->|discuteRepresentation| NuagePoints3D
+    C_P19_1 -->|source| P19
+    C_P19_1 -->|tache| ConceptionDeNovo
+    C_P20_1 -->|approche| ModeleDiffusionEquivariant
+    C_P20_1 -->|discuteRepresentation| NuagePoints3D
+    C_P20_1 -->|source| P20
+    C_P20_1 -->|tache| ConceptionLinker

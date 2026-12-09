@@ -1,0 +1,18 @@
+flowchart LR
+    Publication["Publication"]
+    ConstatBibliographique["Constat bibliographique"]
+    ApprocheIA["Approche IA"]
+    TacheConception["Tâche de conception"]
+    RepresentationMoleculaire["Représentation moléculaire"]
+    RessourceEvaluation["Ressource d'évaluation"]
+    CritereEvaluation["Critère d'évaluation"]
+    Limite["Limite"]
+    ConstatBibliographique -->|source| Publication
+    ConstatBibliographique -->|approche| ApprocheIA
+    ConstatBibliographique -->|tache| TacheConception
+    ConstatBibliographique -->|entree| RepresentationMoleculaire
+    ConstatBibliographique -->|sortie| RepresentationMoleculaire
+    ConstatBibliographique -->|discuteRepresentation| RepresentationMoleculaire
+    ConstatBibliographique -->|ressourceEvaluation| RessourceEvaluation
+    ConstatBibliographique -->|critere| CritereEvaluation
+    ConstatBibliographique -->|limite| Limite

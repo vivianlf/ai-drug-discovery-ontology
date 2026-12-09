@@ -1,0 +1,11 @@
+rdflib>=7.6,<8
+pyshacl>=0.40,<0.41
+owlrl>=7,<8
+pypdf>=7.3,<8
+fonttools>=4,<5
+sentence-transformers>=5,<7
+chromadb>=1,<2
+jupyterlab>=4,<5
+google-genai>=2.34,<3
+python-dotenv>=1,<2
+pydantic>=2,<3

@@ -1,0 +1,1328 @@
+{
+  "propositions": [
+    {
+      "id": "Publication",
+      "terme": "Publication",
+      "definition": "Document scientifique ou référence bibliographique décrivant des méthodes, des résultats ou des analyses dans le domaine de la conception moléculaire.",
+      "nature": "classe",
+      "origine": "conception",
+      "cqs": [
+        "Q1-P08"
+      ],
+      "preuves": [
+        {
+          "chunk_id": "P08::u0005::2702-3170::9b046e7828",
+          "extrait": "The ﬁeld of de novo drug design has been signiﬁcantly advanced by generative algorithms, each offering unique advantages and applications. A training dataset of molecular structures is essential for these techniques. These use a set of known molecules to train a generative algorithm which is then used to generate novel molecular structures. Key AI methods are summarized below, with a detailed discussion available in the comprehensive review by Martinelli (7).  Re"
+        }
+      ]
+    },
+    {
+      "id": "ConstatBibliographique",
+      "terme": "Constat bibliographique",
+      "definition": "Unité d'information factuelle extraite d'une publication, documentant une approche, un résultat, une tâche ou une limite rapportée.",
+      "nature": "classe",
+      "origine": "conception",
+      "cqs": [
+        "Q1-P08"
+      ],
+      "preuves": [
+        {
+          "chunk_id": "P08::u0004::2012-2406::802b03c08e",
+          "extrait": "of existing drug-like molecule databases. De novo molecular design primarily employs two strategies. The ﬁrst, “Holistic Generation,” involves creating an entire molecule from scratch, which is particularly useful for initial discovery phases and for exploring chemical spaces broadly. The second strategy, “Iterative Generation,” builds molecules in a step-by-step manner, which is more suited"
+        }
+      ]
+    },
+    {
+      "id": "ApprocheIA",
+      "terme": "Approche IA",
+      "definition": "Modèle, algorithme ou paradigme computationnel d'intelligence artificielle mis en œuvre pour générer ou optimiser des molécules.",
+      "nature": "classe",
+      "origine": "conception",
+      "cqs": [
+        "Q1-P10"
+      ],
+      "preuves": [
+        {
+          "chunk_id": "P10::u0005::3737-4119::c29ab563d3",
+          "extrait": "of the molecules with drug-like molecular weight generated in the second part of the experiment. Methods Reinforcement learning Reinforcement Learning (RL) is the main molecule opti- mization method in REINVENT. RL has been re–framed in the new version into staged learning (see \"Methods\") which allows multiple successive and consecutive RL runs with varying parameters. Each stage"
+        }
+      ]
+    },
+    {
+      "id": "TacheConception",
+      "terme": "Tâche de conception",
+      "definition": "Objectif de conception de molécules, tel que la génération de novo, l'optimisation de propriétés, la conception de linkers ou d'échafaudages.",
+      "nature": "classe",
+      "origine": "conception",
+      "cqs": [
+        "Q1-P10"
+      ],
+      "preuves": [
+        {
+          "chunk_id": "P10::u0002::5083-5306::aa04e638f1",
+          "extrait": "2.0 [20] DrugExV3 [18] De novo design ✓ ✓ ✓ Scaffold design ✓ ✓ Linker design ✓ Molecule optimization ✓ Reinforcement Learning ✓ ✓ ✓ Curricululm Learning ✓ Transfer Learning ✓ ✓ ✓ Input format(s) TOML/JSON JSON command line"
+        }
+      ]
+    },
+    {
+      "id": "RepresentationMoleculaire",
+      "terme": "Représentation moléculaire",
+      "definition": "Structure de données ou formalisme utilisé pour encoder, manipuler ou décoder une entité chimique.",
+      "nature": "classe",
+      "origine": "conception",
+      "cqs": [
+        "Q2-P01"
+      ],
+      "preuves": [
+        {
+          "chunk_id": "P01::u0009::0-399::82d39d1b32",
+          "extrait": "V. 2-Dimensional graph representation The representation of molecules as 2D graphs offers significant advantages in generative drug design, enabling more compre- hensive encoding of molecular properties compared with linear representations. This section examines generative approaches leveraging a 2D graph representation for drug molecule generation. A. Autoencoder Simonovsky and Komodakis 56 pion"
+        }
+      ]
+    },
+    {
+      "id": "RessourceEvaluation",
+      "terme": "Ressource d'évaluation",
+      "definition": "Jeu de données, plateforme ou suite de bancs d'essai standardisée servant à évaluer des modèles d'IA générative.",
+      "nature": "classe",
+      "origine": "conception",
+      "cqs": [
+        "Q4-P07"
+      ],
+      "preuves": [
+        {
+          "chunk_id": "P07::u0008::1808-2242::f1fc6d15e5",
+          "extrait": "in a single number. However, it does not give insights into speciﬁc issues that cause high FCD/Test values, hence more interpretable metrics presented in this paper are necessary to investigate the model’s performance thoroughly. CONCLUSION With MOSES, we have designed a molecular generation benchmark platform that provides a dataset with molecular structures, an implementation of baseline models, and metrics for their evaluation."
+        }
+      ]
+    },
+    {
+      "id": "CritereEvaluation",
+      "terme": "Critère d'évaluation",
+      "definition": "Métrique, score ou propriété calculée servant à mesurer quantitativement la qualité, la conformité ou la pertinence des molécules générées.",
+      "nature": "classe",
+      "origine": "conception",
+      "cqs": [
+        "Q4-P26"
+      ],
+      "preuves": [
+        {
+          "chunk_id": "P26::u0001::827-1271::57263a99da",
+          "extrait": "ing the performance of new methods. Moreover, the sample efﬁciency of the optimization—the number of molecules evaluated by the oracle—is rarely discussed, despite being an essential consideration for realistic discovery applications. To ﬁll this gap, we have created an open-source benchmark for practical molecular optimization, PMO, to facilitate the transparent and reproducible evaluation of algorithmic advances in molecular optimization."
+        }
+      ]
+    },
+    {
+      "id": "Limite",
+      "terme": "Limite",
+      "definition": "Difficulté technique, contrainte ou biais intrinsèque limitant l'applicabilité pratique ou la fiabilité des méthodes génératives.",
+      "nature": "classe",
+      "origine": "conception",
+      "cqs": [
+        "Q4-P03"
+      ],
+      "preuves": [
+        {
+          "chunk_id": "P03::u0011::1441-1878::e42c294f90",
+          "extrait": "constraints. Beyond these challenges, generative molecular design faces several fundamental limitations and risks that must be addressed for reliable translation. Models are inherently biased toward the statistical distributions of their training data, which can restrict chemical diversity and lead to overrepresentation of well-studied chemotypes while underexploring novel che- mical space, novel biological targets and underrepresent"
+        }
+      ]
+    },
+    {
+      "id": "source",
+      "terme": "source",
+      "definition": "Relie un constat bibliographique à la publication dont il est extrait.",
+      "nature": "relation",
+      "origine": "conception",
+      "cqs": [
+        "Q1-P10"
+      ],
+      "preuves": [
+        {
+          "chunk_id": "P10::u0005::3737-4119::c29ab563d3",
+          "extrait": "of the molecules with drug-like molecular weight generated in the second part of the experiment. Methods Reinforcement learning Reinforcement Learning (RL) is the main molecule opti- mization method in REINVENT. RL has been re–framed in the new version into staged learning (see \"Methods\") which allows multiple successive and consecutive RL runs with varying parameters. Each stage"
+        }
+      ],
+      "type": "objet",
+      "domaine": "ConstatBibliographique",
+      "portee": "Publication"
+    },
+    {
+      "id": "approche",
+      "terme": "approche",
+      "definition": "Relie un constat bibliographique à la technique ou au modèle d'intelligence artificielle étudié.",
+      "nature": "relation",
+      "origine": "conception",
+      "cqs": [
+        "Q1-P10"
+      ],
+      "preuves": [
+        {
+          "chunk_id": "P10::u0005::3737-4119::c29ab563d3",
+          "extrait": "of the molecules with drug-like molecular weight generated in the second part of the experiment. Methods Reinforcement learning Reinforcement Learning (RL) is the main molecule opti- mization method in REINVENT. RL has been re–framed in the new version into staged learning (see \"Methods\") which allows multiple successive and consecutive RL runs with varying parameters. Each stage"
+        }
+      ],
+      "type": "objet",
+      "domaine": "ConstatBibliographique",
+      "portee": "ApprocheIA"
+    },
+    {
+      "id": "tache",
+      "terme": "tache",
+      "definition": "Relie un constat bibliographique à la tâche computationnelle de conception ciblée.",
+      "nature": "relation",
+      "origine": "conception",
+      "cqs": [
+        "Q1-P10"
+      ],
+      "preuves": [
+        {
+          "chunk_id": "P10::u0002::5083-5306::aa04e638f1",
+          "extrait": "2.0 [20] DrugExV3 [18] De novo design ✓ ✓ ✓ Scaffold design ✓ ✓ Linker design ✓ Molecule optimization ✓ Reinforcement Learning ✓ ✓ ✓ Curricululm Learning ✓ Transfer Learning ✓ ✓ ✓ Input format(s) TOML/JSON JSON command line"
+        }
+      ],
+      "type": "objet",
+      "domaine": "ConstatBibliographique",
+      "portee": "TacheConception"
+    },
+    {
+      "id": "entree",
+      "terme": "entrée",
+      "definition": "Relie un constat bibliographique à la représentation moléculaire explicitement reçue en entrée par le modèle.",
+      "nature": "relation",
+      "origine": "conception",
+      "cqs": [
+        "Q1-P15"
+      ],
+      "preuves": [
+        {
+          "chunk_id": "P15::u0002::1643-2047::4f7b88d92f",
+          "extrait": "to chemical design, using a pair of deep networks trained as an autoencoder to convert molecules represented as SMILES strings into a continuous vector representation. In principle, this method of converting from a molecular representation to a continuous vector representation could be applied to any molecular representation, including chemical ﬁngerprints,23 convolutional neural networks on graphs,24"
+        }
+      ],
+      "type": "objet",
+      "domaine": "ConstatBibliographique",
+      "portee": "RepresentationMoleculaire"
+    },
+    {
+      "id": "sortie",
+      "terme": "sortie",
+      "definition": "Relie un constat bibliographique à la représentation moléculaire explicitement générée en sortie par le modèle.",
+      "nature": "relation",
+      "origine": "conception",
+      "cqs": [
+        "Q1-P15"
+      ],
+      "preuves": [
+        {
+          "chunk_id": "P15::u0002::1643-2047::4f7b88d92f",
+          "extrait": "to chemical design, using a pair of deep networks trained as an autoencoder to convert molecules represented as SMILES strings into a continuous vector representation. In principle, this method of converting from a molecular representation to a continuous vector representation could be applied to any molecular representation, including chemical ﬁngerprints,23 convolutional neural networks on graphs,24"
+        }
+      ],
+      "type": "objet",
+      "domaine": "ConstatBibliographique",
+      "portee": "RepresentationMoleculaire"
+    },
+    {
+      "id": "discuteRepresentation",
+      "terme": "discute représentation",
+      "definition": "Relie un constat bibliographique à une représentation moléculaire examinée ou discutée lorsque son rôle précis d'entrée ou de sortie n'est pas formalisé.",
+      "nature": "relation",
+      "origine": "conception",
+      "cqs": [
+        "Q2-P01"
+      ],
+      "preuves": [
+        {
+          "chunk_id": "P01::u0009::0-399::82d39d1b32",
+          "extrait": "V. 2-Dimensional graph representation The representation of molecules as 2D graphs offers significant advantages in generative drug design, enabling more compre- hensive encoding of molecular properties compared with linear representations. This section examines generative approaches leveraging a 2D graph representation for drug molecule generation. A. Autoencoder Simonovsky and Komodakis 56 pion"
+        }
+      ],
+      "type": "objet",
+      "domaine": "ConstatBibliographique",
+      "portee": "RepresentationMoleculaire"
+    },
+    {
+      "id": "ressourceEvaluation",
+      "terme": "ressource d'évaluation",
+      "definition": "Relie un constat bibliographique au banc d'essai, jeu de données ou ressource d'évaluation employé.",
+      "nature": "relation",
+      "origine": "conception",
+      "cqs": [
+        "Q4-P07"
+      ],
+      "preuves": [
+        {
+          "chunk_id": "P07::u0008::1808-2242::f1fc6d15e5",
+          "extrait": "in a single number. However, it does not give insights into speciﬁc issues that cause high FCD/Test values, hence more interpretable metrics presented in this paper are necessary to investigate the model’s performance thoroughly. CONCLUSION With MOSES, we have designed a molecular generation benchmark platform that provides a dataset with molecular structures, an implementation of baseline models, and metrics for their evaluation."
+        }
+      ],
+      "type": "objet",
+      "domaine": "ConstatBibliographique",
+      "portee": "RessourceEvaluation"
+    },
+    {
+      "id": "critere",
+      "terme": "critère",
+      "definition": "Relie un constat bibliographique au critère ou à la métrique d'évaluation mesurée.",
+      "nature": "relation",
+      "origine": "conception",
+      "cqs": [
+        "Q4-P26"
+      ],
+      "preuves": [
+        {
+          "chunk_id": "P26::u0001::827-1271::57263a99da",
+          "extrait": "ing the performance of new methods. Moreover, the sample efﬁciency of the optimization—the number of molecules evaluated by the oracle—is rarely discussed, despite being an essential consideration for realistic discovery applications. To ﬁll this gap, we have created an open-source benchmark for practical molecular optimization, PMO, to facilitate the transparent and reproducible evaluation of algorithmic advances in molecular optimization."
+        }
+      ],
+      "type": "objet",
+      "domaine": "ConstatBibliographique",
+      "portee": "CritereEvaluation"
+    },
+    {
+      "id": "limite",
+      "terme": "limite",
+      "definition": "Relie un constat bibliographique à une limite, un verrou ou un écueil mis en évidence.",
+      "nature": "relation",
+      "origine": "conception",
+      "cqs": [
+        "Q4-P03"
+      ],
+      "preuves": [
+        {
+          "chunk_id": "P03::u0011::1441-1878::e42c294f90",
+          "extrait": "constraints. Beyond these challenges, generative molecular design faces several fundamental limitations and risks that must be addressed for reliable translation. Models are inherently biased toward the statistical distributions of their training data, which can restrict chemical diversity and lead to overrepresentation of well-studied chemotypes while underexploring novel che- mical space, novel biological targets and underrepresent"
+        }
+      ],
+      "type": "objet",
+      "domaine": "ConstatBibliographique",
+      "portee": "Limite"
+    },
+    {
+      "id": "annee",
+      "terme": "année",
+      "definition": "Année de publication du document.",
+      "nature": "relation",
+      "origine": "conception",
+      "cqs": [
+        "Q1-P13"
+      ],
+      "preuves": [
+        {
+          "chunk_id": "P13::u0001::0-377::4c83cb7c42",
+          "extrait": "Augmented Memory: Sample-Efficient Generative Molecular Design with Reinforcement Learning Jeff Guo* and Philippe Schwaller* CiteThis: JACS Au 2024,4,2160−2172 ReadOnline ACCESS Metrics & More Article Recommendations *sı Supporting Information ABSTRACT: Sample efficiency is a fundamental challenge in de novo molecular design. Ideally, molecular generative models should learn"
+        }
+      ],
+      "type": "donnee",
+      "domaine": "Publication",
+      "portee": "integer"
+    },
+    {
+      "id": "fichierPDF",
+      "terme": "fichier PDF",
+      "definition": "Nom ou identifiant de fichier du document PDF source.",
+      "nature": "relation",
+      "origine": "conception",
+      "cqs": [
+        "Q1-P10"
+      ],
+      "preuves": [
+        {
+          "chunk_id": "P10::u0005::3737-4119::c29ab563d3",
+          "extrait": "of the molecules with drug-like molecular weight generated in the second part of the experiment. Methods Reinforcement learning Reinforcement Learning (RL) is the main molecule opti- mization method in REINVENT. RL has been re–framed in the new version into staged learning (see \"Methods\") which allows multiple successive and consecutive RL runs with varying parameters. Each stage"
+        }
+      ],
+      "type": "donnee",
+      "domaine": "Publication",
+      "portee": "string"
+    },
+    {
+      "id": "pagePDF",
+      "terme": "page PDF",
+      "definition": "Numéro de page dans le document PDF source.",
+      "nature": "relation",
+      "origine": "conception",
+      "cqs": [
+        "Q1-P10"
+      ],
+      "preuves": [
+        {
+          "chunk_id": "P10::u0005::3737-4119::c29ab563d3",
+          "extrait": "of the molecules with drug-like molecular weight generated in the second part of the experiment. Methods Reinforcement learning Reinforcement Learning (RL) is the main molecule opti- mization method in REINVENT. RL has been re–framed in the new version into staged learning (see \"Methods\") which allows multiple successive and consecutive RL runs with varying parameters. Each stage"
+        }
+      ],
+      "type": "donnee",
+      "domaine": "ConstatBibliographique",
+      "portee": "integer"
+    },
+    {
+      "id": "idPassage",
+      "terme": "identifiant de passage",
+      "definition": "Identifiant exact du chunk ou extrait de texte analysé.",
+      "nature": "relation",
+      "origine": "conception",
+      "cqs": [
+        "Q1-P10"
+      ],
+      "preuves": [
+        {
+          "chunk_id": "P10::u0005::3737-4119::c29ab563d3",
+          "extrait": "of the molecules with drug-like molecular weight generated in the second part of the experiment. Methods Reinforcement learning Reinforcement Learning (RL) is the main molecule opti- mization method in REINVENT. RL has been re–framed in the new version into staged learning (see \"Methods\") which allows multiple successive and consecutive RL runs with varying parameters. Each stage"
+        }
+      ],
+      "type": "donnee",
+      "domaine": "ConstatBibliographique",
+      "portee": "string"
+    },
+    {
+      "id": "citation",
+      "terme": "citation",
+      "definition": "Extrait textuel brut issu du passage source attestant le constat.",
+      "nature": "relation",
+      "origine": "conception",
+      "cqs": [
+        "Q1-P10"
+      ],
+      "preuves": [
+        {
+          "chunk_id": "P10::u0005::3737-4119::c29ab563d3",
+          "extrait": "of the molecules with drug-like molecular weight generated in the second part of the experiment. Methods Reinforcement learning Reinforcement Learning (RL) is the main molecule opti- mization method in REINVENT. RL has been re–framed in the new version into staged learning (see \"Methods\") which allows multiple successive and consecutive RL runs with varying parameters. Each stage"
+        }
+      ],
+      "type": "donnee",
+      "domaine": "ConstatBibliographique",
+      "portee": "string"
+    },
+    {
+      "id": "principeIA",
+      "terme": "principe IA",
+      "definition": "Description succincte du mécanisme d'apprentissage ou de l'architecture IA.",
+      "nature": "relation",
+      "origine": "conception",
+      "cqs": [
+        "Q1-P10"
+      ],
+      "preuves": [
+        {
+          "chunk_id": "P10::u0005::3737-4119::c29ab563d3",
+          "extrait": "of the molecules with drug-like molecular weight generated in the second part of the experiment. Methods Reinforcement learning Reinforcement Learning (RL) is the main molecule opti- mization method in REINVENT. RL has been re–framed in the new version into staged learning (see \"Methods\") which allows multiple successive and consecutive RL runs with varying parameters. Each stage"
+        }
+      ],
+      "type": "donnee",
+      "domaine": "ConstatBibliographique",
+      "portee": "string"
+    },
+    {
+      "id": "application",
+      "terme": "application",
+      "definition": "Contexte d'application thérapeutique, cible biologique ou cas d'usage ciblé.",
+      "nature": "relation",
+      "origine": "conception",
+      "cqs": [
+        "Q3-P02"
+      ],
+      "preuves": [
+        {
+          "chunk_id": "P02::u0005::1783-2117::2397383be2",
+          "extrait": "ed to a manual synthetic accessibility evaluation. Of the 40 structures, six were nominated for synthesis and biological assessment. By day 35, the compounds had been successfully synthesized and tested in vitro for the inhibition of DDR1 enzymatic kinase assay. More than half of thecompoundswerefoundtobeactive(IC50 <1 μM),including"
+        }
+      ],
+      "type": "donnee",
+      "domaine": "ConstatBibliographique",
+      "portee": "string"
+    },
+    {
+      "id": "validation",
+      "terme": "validation",
+      "definition": "Type et résultat de la procédure de validation (revue, in silico, synthèse, essai biologique in vitro).",
+      "nature": "relation",
+      "origine": "conception",
+      "cqs": [
+        "Q3-P02"
+      ],
+      "preuves": [
+        {
+          "chunk_id": "P02::u0005::1783-2117::2397383be2",
+          "extrait": "ed to a manual synthetic accessibility evaluation. Of the 40 structures, six were nominated for synthesis and biological assessment. By day 35, the compounds had been successfully synthesized and tested in vitro for the inhibition of DDR1 enzymatic kinase assay. More than half of thecompoundswerefoundtobeactive(IC50 <1 μM),including"
+        }
+      ],
+      "type": "donnee",
+      "domaine": "ConstatBibliographique",
+      "portee": "string"
+    },
+    {
+      "id": "DisjonctionCategories",
+      "terme": "Disjonction des catégories",
+      "definition": "Axiome stipulant que les catégories structurantes (ApprocheIA, TacheConception, RepresentationMoleculaire, RessourceEvaluation, CritereEvaluation, Limite) sont deux à deux disjointes.",
+      "nature": "axiome",
+      "origine": "conception",
+      "cqs": [
+        "Q1-P08"
+      ],
+      "preuves": [
+        {
+          "chunk_id": "P08::u0004::2012-2406::802b03c08e",
+          "extrait": "of existing drug-like molecule databases. De novo molecular design primarily employs two strategies. The ﬁrst, “Holistic Generation,” involves creating an entire molecule from scratch, which is particularly useful for initial discovery phases and for exploring chemical spaces broadly. The second strategy, “Iterative Generation,” builds molecules in a step-by-step manner, which is more suited"
+        }
+      ]
+    }
+  ],
+  "individus": [
+    {
+      "id": "ApprentissageRenforcement",
+      "classe": "ApprocheIA",
+      "libelle": "Apprentissage par renforcement"
+    },
+    {
+      "id": "AutoencodeurContinu",
+      "classe": "ApprocheIA",
+      "libelle": "Autoencodeur à espace latent continu"
+    },
+    {
+      "id": "ModeleDiffusionEquivariant",
+      "classe": "ApprocheIA",
+      "libelle": "Modèle de diffusion équivariant"
+    },
+    {
+      "id": "ModeleLangageChimique",
+      "classe": "ApprocheIA",
+      "libelle": "Modèle de langage chimique"
+    },
+    {
+      "id": "ConceptionDeNovo",
+      "classe": "TacheConception",
+      "libelle": "Conception de novo"
+    },
+    {
+      "id": "OptimisationMoleculaire",
+      "classe": "TacheConception",
+      "libelle": "Optimisation moléculaire"
+    },
+    {
+      "id": "ConceptionLinker",
+      "classe": "TacheConception",
+      "libelle": "Conception de linkers"
+    },
+    {
+      "id": "ConceptionSousContrainteEchafaudage",
+      "classe": "TacheConception",
+      "libelle": "Conception sous contrainte d'échafaudage"
+    },
+    {
+      "id": "SMILES",
+      "classe": "RepresentationMoleculaire",
+      "libelle": "Chaîne SMILES"
+    },
+    {
+      "id": "Graphe2D",
+      "classe": "RepresentationMoleculaire",
+      "libelle": "Graphe moléculaire 2D"
+    },
+    {
+      "id": "NuagePoints3D",
+      "classe": "RepresentationMoleculaire",
+      "libelle": "Nuage de points atomiques 3D"
+    },
+    {
+      "id": "VecteurContinu",
+      "classe": "RepresentationMoleculaire",
+      "libelle": "Représentation vectorielle continue"
+    },
+    {
+      "id": "BenchmarkMOSES",
+      "classe": "RessourceEvaluation",
+      "libelle": "Benchmark MOSES"
+    },
+    {
+      "id": "BenchmarkGuacaMol",
+      "classe": "RessourceEvaluation",
+      "libelle": "Benchmark GuacaMol"
+    },
+    {
+      "id": "BenchmarkPMO",
+      "classe": "RessourceEvaluation",
+      "libelle": "Benchmark PMO"
+    },
+    {
+      "id": "BenchmarkDockingSmina",
+      "classe": "RessourceEvaluation",
+      "libelle": "Benchmark basé sur le docking Smina"
+    },
+    {
+      "id": "EfficaciteEchantillonnage",
+      "classe": "CritereEvaluation",
+      "libelle": "Efficacité d'échantillonnage (sample efficiency)"
+    },
+    {
+      "id": "ScoreDocking",
+      "classe": "CritereEvaluation",
+      "libelle": "Score de docking"
+    },
+    {
+      "id": "Synthetisabilite",
+      "classe": "CritereEvaluation",
+      "libelle": "Faisabilité synthétique (synthesizability)"
+    },
+    {
+      "id": "BiaisDistributionApprentissage",
+      "classe": "Limite",
+      "libelle": "Biais vers la distribution des données d'apprentissage"
+    },
+    {
+      "id": "AccessibiliteSynthetiqueLimitee",
+      "classe": "Limite",
+      "libelle": "Non-synthétisabilité des molécules générées"
+    },
+    {
+      "id": "ManqueProtocolesEvaluationStandardises",
+      "classe": "Limite",
+      "libelle": "Manque de protocoles d'évaluation standardisés"
+    }
+  ],
+  "constats": [
+    {
+      "id": "C_P08_1",
+      "contexte": "Q1-P08",
+      "source": "P08",
+      "resume": "La conception moléculaire de novo par IA fait face au défi de générer des molécules différentes des ligands connus, les modèles optimisant souvent dans des espaces chimiques établis.",
+      "preuve": {
+        "chunk_id": "P08::u0009::5548-6023::7742bc739a",
+        "extrait": ". Challenges and limitations While the potential of AI to drive de novo molecular design is signiﬁcant, this ﬁeld faces several challenges. AI methodologies have proven successful in targeting well-studied proteins, yet advancements in the design of molecules signiﬁcantly different from known ligands remain limited. Available methods typically optimize molecules within established chemical spaces, raising questions about their applicability to genuine de novo drug design"
+      },
+      "relations": {
+        "tache": [
+          "ConceptionDeNovo",
+          "OptimisationMoleculaire"
+        ],
+        "limite": [
+          "BiaisDistributionApprentissage"
+        ]
+      },
+      "attributs": {
+        "principeIA": "Optimisation au sein d'espaces chimiques déjà établis",
+        "validation": "revue"
+      }
+    },
+    {
+      "id": "C_P10_1",
+      "contexte": "Q1-P10",
+      "source": "P10",
+      "resume": "Dans REINVENT 4, l'apprentissage par renforcement est reformulé en apprentissage étagé permettant des sessions successives avec paramètres variables pour l'optimisation moléculaire.",
+      "preuve": {
+        "chunk_id": "P10::u0005::3737-4119::c29ab563d3",
+        "extrait": "of the molecules with drug-like molecular weight generated in the second part of the experiment. Methods Reinforcement learning Reinforcement Learning (RL) is the main molecule opti- mization method in REINVENT. RL has been re–framed in the new version into staged learning (see \"Methods\") which allows multiple successive and consecutive RL runs with varying parameters. Each stage"
+      },
+      "relations": {
+        "approche": [
+          "ApprentissageRenforcement"
+        ],
+        "tache": [
+          "OptimisationMoleculaire"
+        ]
+      },
+      "attributs": {
+        "principeIA": "Apprentissage par renforcement étagé (staged learning) avec paramètres variables",
+        "validation": "évaluation informatique"
+      }
+    },
+    {
+      "id": "C_P11_1",
+      "contexte": "Q1-P11",
+      "source": "P11",
+      "resume": "DrugEx v3 structure un cadre d'apprentissage par renforcement combinant un Graph Transformer en agent et deux fonctions de score pour générer des molécules sous contrainte d'échafaudage.",
+      "preuve": {
+        "chunk_id": "P11::u0006::2711-3125::b5b16a23eb",
+        "extrait": "ed an independent measurement to evaluate the synthesizability of generated molecules, which is also cal- culated by RDKit. Reinforcement learning A reinforcement learning framework was constructed based on the interplay between a Graph Transformer (agent) and two scoring functions (environment). A policy gradient method was implemented to train the reinforcement learning model, the objective function is design"
+      },
+      "relations": {
+        "approche": [
+          "ApprentissageRenforcement"
+        ],
+        "tache": [
+          "ConceptionSousContrainteEchafaudage"
+        ],
+        "discuteRepresentation": [
+          "Graphe2D"
+        ]
+      },
+      "attributs": {
+        "principeIA": "Méthode de gradient de politique associant Graph Transformer et fonctions de score",
+        "validation": "évaluation informatique"
+      }
+    },
+    {
+      "id": "C_P13_1",
+      "contexte": "Q1-P13",
+      "source": "P13",
+      "resume": "L'efficacité d'échantillonnage constitue un enjeu fondamental de la conception de novo, particulièrement lorsque l'optimisation par renforcement repose sur des représentations SMILES.",
+      "preuve": {
+        "chunk_id": "P13::u0001::605-1000::e73a0a305a",
+        "extrait": "cost. Consequently, designing molecules that are optimized for such oracles cannot be achieved under a practical computational budget. Molecular generative models based on simplified molecular-input line-entry system (SMILES) have shown remarkable sample efficiency when coupled with reinforcement learning, as demonstrated in the practical molecular optimization (PMO) benchmark. Here, we first"
+      },
+      "relations": {
+        "approche": [
+          "ApprentissageRenforcement"
+        ],
+        "tache": [
+          "ConceptionDeNovo",
+          "OptimisationMoleculaire"
+        ],
+        "discuteRepresentation": [
+          "SMILES"
+        ],
+        "ressourceEvaluation": [
+          "BenchmarkPMO"
+        ],
+        "critere": [
+          "EfficaciteEchantillonnage"
+        ]
+      },
+      "attributs": {
+        "principeIA": "Modèles génératifs fondés sur SMILES couplés à l'apprentissage par renforcement",
+        "validation": "évaluation informatique"
+      }
+    },
+    {
+      "id": "C_P15_1",
+      "contexte": "Q1-P15",
+      "source": "P15",
+      "resume": "Un autoencodeur profond convertit des chaînes SMILES d'entrée en une représentation continue latente pour optimiser et produire de nouveaux composés.",
+      "preuve": {
+        "chunk_id": "P15::u0002::1643-2047::4f7b88d92f",
+        "extrait": "to chemical design, using a pair of deep networks trained as an autoencoder to convert molecules represented as SMILES strings into a continuous vector representation. In principle, this method of converting from a molecular representation to a continuous vector representation could be applied to any molecular representation, including chemical ﬁngerprints,23 convolutional neural networks on graphs,24"
+      },
+      "relations": {
+        "approche": [
+          "AutoencodeurContinu"
+        ],
+        "tache": [
+          "OptimisationMoleculaire"
+        ],
+        "entree": [
+          "SMILES"
+        ],
+        "sortie": [
+          "VecteurContinu"
+        ]
+      },
+      "attributs": {
+        "principeIA": "Paire de réseaux profonds formant un autoencodeur avec espace latent continu",
+        "validation": "évaluation informatique"
+      }
+    },
+    {
+      "id": "C_P16_1",
+      "contexte": "Q1-P16",
+      "source": "P16",
+      "resume": "La génération de graphes structure par structure via un autoencodeur variationnel à arbre de jonction évite les états intermédiaires chimiquement invalides.",
+      "preuve": {
+        "chunk_id": "P16::u0002::0-385::3f52d63d95",
+        "extrait": "Junction Tree Variational Autoencoder for Molecular Graph Generation Figure 2. Comparison of two graph generation schemes: Structure by structure approach is preferred as it avoids invalid intermediate states (marked in red) encountered in node by node approach. ond phase, the subgraphs (nodes in the tree) are assembled together into a coherent molecular graph. We evaluate our model"
+      },
+      "relations": {
+        "tache": [
+          "ConceptionDeNovo"
+        ],
+        "discuteRepresentation": [
+          "Graphe2D"
+        ]
+      },
+      "attributs": {
+        "principeIA": "Décomposition en arbre de jonction et assemblage de sous-graphes",
+        "validation": "évaluation informatique"
+      }
+    },
+    {
+      "id": "C_P17_1",
+      "contexte": "Q1-P17",
+      "source": "P17",
+      "resume": "MolGAN adapte les réseaux adverses génératifs directement sur les graphes moléculaires et intègre un objectif d'apprentissage par renforcement pour optimiser des métriques.",
+      "preuve": {
+        "chunk_id": "P17::u0002::552-931::358ebbaf9f",
+        "extrait": "llow et al., 2014) that we adapt to work directly on graph representations. We further utilize a reinforcement learning (RL) objective similar to ORGAN (Guimaraes et al., 2017) to encourage the generation of molecules with particular properties. Our molecular GAN (MolGAN) model (outlined in Figure 1) is the ﬁrst to address the generation of graph-structured data in the context"
+      },
+      "relations": {
+        "approche": [
+          "ApprentissageRenforcement"
+        ],
+        "tache": [
+          "OptimisationMoleculaire"
+        ],
+        "discuteRepresentation": [
+          "Graphe2D"
+        ]
+      },
+      "attributs": {
+        "principeIA": "Modèle génératif implicite de type GAN sur graphes couplé à un objectif RL",
+        "validation": "évaluation informatique"
+      }
+    },
+    {
+      "id": "C_P18_1",
+      "contexte": "Q1-P18",
+      "source": "P18",
+      "resume": "Le modèle MolDQN combine l'apprentissage par renforcement profond et la chimie pour l'optimisation multi-objectif de molécules tout en maintenant la similarité avec la molécule d'origine.",
+      "preuve": {
+        "chunk_id": "P18::u0001::769-1210::c718334861",
+        "extrait": "recently published algorithms for benchmark molecular optimization tasks. However, we also argue that many of these tasks are not representative of real optimization problems in drug discovery. Inspired by problems faced during medicinal chemistry lead optimization, we extend our model with multi-objective reinforcement learning, which maximizes drug-likeness while maintaining similarity to the original molecule. We further show the path"
+      },
+      "relations": {
+        "approche": [
+          "ApprentissageRenforcement"
+        ],
+        "tache": [
+          "OptimisationMoleculaire"
+        ]
+      },
+      "attributs": {
+        "principeIA": "Apprentissage par renforcement profond multi-objectif (MolDQN) intégrant des connaissances chimiques",
+        "application": "Optimisation de têtes de série (lead optimization)",
+        "validation": "évaluation informatique"
+      }
+    },
+    {
+      "id": "C_P22_1",
+      "contexte": "Q1-P22",
+      "source": "P22",
+      "resume": "L'optimisation sous contrainte d'échafaudage peut être réalisée en appliquant l'apprentissage par renforcement sur des réseaux récurrents basés sur SMILES sans réentraîner le modèle.",
+      "preuve": {
+        "chunk_id": "P22::u0028::1169-1569::4b7b368432",
+        "extrait": "s. This is possible thanks to a modiﬁed sampling procedure. Our approach for scaﬀold constrained generation thus doesn’t require designing a new model, or even retraining it. Furthermore, all previous works on reinforcement learn- ing for molecular properties optimization with SMILES-based RNN stay applicable. Using distribution learning benchmarks, we show that our method can generalize across un"
+      },
+      "relations": {
+        "approche": [
+          "ApprentissageRenforcement"
+        ],
+        "tache": [
+          "ConceptionSousContrainteEchafaudage",
+          "OptimisationMoleculaire"
+        ],
+        "discuteRepresentation": [
+          "SMILES"
+        ]
+      },
+      "attributs": {
+        "principeIA": "Procédure d'échantillonnage modifiée avec RNN opérant sur des SMILES et apprentissage par renforcement",
+        "validation": "évaluation informatique"
+      }
+    },
+    {
+      "id": "C_P32_1",
+      "contexte": "Q1-P32",
+      "source": "P32",
+      "resume": "L'optimisation de têtes de série bénéficie de modèles d'apprentissage par renforcement qui ajustent itérativement les propriétés moléculaires afin d'améliorer biodisponibilité et sécurité.",
+      "preuve": {
+        "chunk_id": "P32::u0015::2136-2549::8329fd7b1b",
+        "extrait": "force-field-based scoring functions, which often produced false-positive results. In contrast, AI-powered docking methods have outperformed conventional approaches by learning protein-ligand interactions from large molecular databases [49]. Similarly, lead optimization has benefitted from reinforcement learning models, which iteratively refine molecular properties to enhance bioavailability and safety profiles"
+      },
+      "relations": {
+        "approche": [
+          "ApprentissageRenforcement"
+        ],
+        "tache": [
+          "OptimisationMoleculaire"
+        ]
+      },
+      "attributs": {
+        "principeIA": "Ajustement itératif des propriétés moléculaires par renforcement",
+        "application": "Optimisation de têtes de série (profil de sécurité et biodisponibilité)",
+        "validation": "revue"
+      }
+    },
+    {
+      "id": "C_P01_1",
+      "contexte": "Q2-P01",
+      "source": "P01",
+      "resume": "La représentation moléculaire sous forme de graphes 2D permet d'encoder plus globalement les propriétés chimiques et améliore la validité des molécules générées par rapport aux chaînes SMILES.",
+      "preuve": {
+        "chunk_id": "P01::u0009::3815-4176::9b5d0960a8",
+        "extrait": "on the input molecule. Their research demonstrates that graph- based representation significantly improves the generation of valid compounds compared to SMILES representation. Fig. 4. The distribution of the approaches over time that use the 2D representation of a drug. Approaches utilize the (A) encoder-decoder-based models, (B) GAN-based models, and (C) dif"
+      },
+      "relations": {
+        "tache": [
+          "ConceptionDeNovo"
+        ],
+        "discuteRepresentation": [
+          "Graphe2D",
+          "SMILES"
+        ]
+      },
+      "attributs": {
+        "principeIA": "Encodage structurel par graphes 2D pour modèles génératifs",
+        "validation": "revue"
+      }
+    },
+    {
+      "id": "C_P09_1",
+      "contexte": "Q2-P09",
+      "source": "P09",
+      "resume": "La représentation par chaîne SMILES est non unique et univoque, obtenue par numérotation des atomes et parcours en profondeur du graphe moléculaire.",
+      "preuve": {
+        "chunk_id": "P09::u0007::1435-1781::06012d2207",
+        "extrait": "maintaining it. The SMILES representation, non-unique and unam- biguous, is obtained by assigning a number to each atom in the molecule and then traversing the molecular graph using that order; in the case of RDKit [49], the graph traversal algorithm used is depth-first search. There can be multiple atom numberings for a given molecule, leading"
+      },
+      "relations": {
+        "discuteRepresentation": [
+          "SMILES",
+          "Graphe2D"
+        ]
+      },
+      "attributs": {
+        "principeIA": "Parcours algorithmique de graphe en profondeur (DFS)",
+        "validation": "revue"
+      }
+    },
+    {
+      "id": "C_P12_1",
+      "contexte": "Q5-P12",
+      "source": "P12",
+      "resume": "DiffSBDD formule la conception fondée sur la structure cible comme une génération conditionnelle 3D via un modèle de diffusion équivariant à SE(3) opérant sur les coordonnées et types d'atomes.",
+      "preuve": {
+        "chunk_id": "P12::u0001::1040-1437::b647c4a9de",
+        "extrait": "ained diffusion model can be applied to a broader range of problems, such as off-the-shelf property optimization, explicit negative design and partial molecular design with inpainting. We formulate SBDD as a three-dimensional conditional generation problem and present DiffSBDD, an SE(3)-equivariant diffusion model that generates novel ligands conditioned on protein pockets. Furthermore, we show"
+      },
+      "relations": {
+        "approche": [
+          "ModeleDiffusionEquivariant"
+        ],
+        "tache": [
+          "ConceptionDeNovo"
+        ],
+        "discuteRepresentation": [
+          "NuagePoints3D"
+        ]
+      },
+      "attributs": {
+        "principeIA": "Modèle de diffusion conditionnel 3D équivariant SE(3)",
+        "application": "Conception de ligands ciblant les poches protéiques (SBDD)",
+        "validation": "évaluation informatique"
+      }
+    },
+    {
+      "id": "C_P19_1",
+      "contexte": "Q2-P19",
+      "source": "P19",
+      "resume": "TargetDiff modélise les poches protéiques et les petites molécules sous forme d'ensembles de points 3D et apprend un processus génératif conjoint sur les coordonnées et types d'atomes via un réseau équivariant SE(3).",
+      "preuve": {
+        "chunk_id": "P19::u0002::2034-2424::c2bb0f8f93",
+        "extrait": "ally, we represent the protein binding pock- ets and small molecules as atom point sets in the 3D space where each atom is associated with a 3D Cartesian coordinate. We deﬁne a diffusion process for both continuous atom coordinates and discrete atom types where noise is gradually added, and learn the joint generative process with a SE(3)-equivariant graph neural network which alternately"
+      },
+      "relations": {
+        "approche": [
+          "ModeleDiffusionEquivariant"
+        ],
+        "tache": [
+          "ConceptionDeNovo"
+        ],
+        "discuteRepresentation": [
+          "NuagePoints3D"
+        ]
+      },
+      "attributs": {
+        "principeIA": "Diffusion 3D équivariante conjointe sur coordonnées cartésiennes continues et types d'atomes discrets",
+        "application": "Conception de molécules guidée par la poche de liaison protéique",
+        "validation": "évaluation informatique"
+      }
+    },
+    {
+      "id": "C_P20_1",
+      "contexte": "Q2-P20",
+      "source": "P20",
+      "resume": "DiffLinker représente les molécules comme des nuages de points atomiques 3D et utilise un modèle de diffusion équivariant à E(3) pour générer des linkers conditionnés sur des fragments d'entrée.",
+      "preuve": {
+        "chunk_id": "P20::u0007::3084-3376::766ff4027a",
+        "extrait": "z0), where z0 is the data state at the time step t = 0. Molecule representation and equivariance In our model, molecules are represented as 3D atomic point clouds. A molecule is represented by the coordinates of its M atoms r =(r1,…,rM)∈ℝM×3 and their corresponding feature vectors, h =(h1,…,"
+      },
+      "relations": {
+        "approche": [
+          "ModeleDiffusionEquivariant"
+        ],
+        "tache": [
+          "ConceptionLinker"
+        ],
+        "discuteRepresentation": [
+          "NuagePoints3D"
+        ]
+      },
+      "attributs": {
+        "principeIA": "Modèle de diffusion conditionnelle équivariante E(3) sur nuages de points 3D",
+        "application": "Conception de linkers reliant des paires de fragments moléculaires",
+        "validation": "évaluation informatique"
+      }
+    },
+    {
+      "id": "C_P02_1",
+      "contexte": "Q3-P02",
+      "source": "P02",
+      "resume": "Six molécules conçues par le modèle génératif GENTRL ont été synthétisées et testées in vitro contre la kinase DDR1, montrant une activité d'inhibition avec une IC50 inférieure à 1 micromolaire.",
+      "preuve": {
+        "chunk_id": "P02::u0005::1783-2117::2397383be2",
+        "extrait": "ed to a manual synthetic accessibility evaluation. Of the 40 structures, six were nominated for synthesis and biological assessment. By day 35, the compounds had been successfully synthesized and tested in vitro for the inhibition of DDR1 enzymatic kinase assay. More than half of thecompoundswerefoundtobeactive(IC50 <1 μM),including"
+      },
+      "relations": {
+        "tache": [
+          "ConceptionDeNovo"
+        ],
+        "critere": [
+          "Synthetisabilite"
+        ]
+      },
+      "attributs": {
+        "principeIA": "Modèle génératif GENTRL avec protocoles post-génération",
+        "application": "Inhibition enzymatique de la kinase DDR1",
+        "validation": "essai biologique in vitro"
+      }
+    },
+    {
+      "id": "C_P14_1",
+      "contexte": "Q3-P14",
+      "source": "P14",
+      "resume": "Huit molécules directement conçues par le modèle de langage chimique TamGen ont été synthétisées, et six d'entre elles ont montré une activité inhibitrice contre la protéase ClpP de Mycobacterium tuberculosis.",
+      "preuve": {
+        "chunk_id": "P14::u0007::633-1018::15adbd9fb6",
+        "extrait": "proximate residues are more likely to interact, proves beneﬁcial. Finally, to demonstrate TamGen’s capability to generate active compounds against targets, we further synthesized 8 compounds directly generated by TamGen against ClpP bypassing the library search step (see Methods for details). Remarkably, 6 out of the 8 compounds from 6 distinct structural clusters demonstrated an IC"
+      },
+      "relations": {
+        "approche": [
+          "ModeleLangageChimique"
+        ],
+        "tache": [
+          "ConceptionDeNovo"
+        ],
+        "critere": [
+          "Synthetisabilite"
+        ]
+      },
+      "attributs": {
+        "principeIA": "Modèle de langage chimique conscient de la cible (TamGen)",
+        "application": "Inhibition de la protéase ClpP de la tuberculose",
+        "validation": "essai biologique in vitro"
+      }
+    },
+    {
+      "id": "C_P24_1",
+      "contexte": "Q3-P24",
+      "source": "P24",
+      "resume": "Cinq composés générés de novo par apprentissage profond ont été synthétisés chimiquement, dont quatre ont démontré une activité modulatrice nanomolaire à micromolaire lors de tests cellulaires sur les récepteurs PPAR.",
+      "preuve": {
+        "chunk_id": "P24::u0001::819-1214::42574a759e",
+        "extrait": "xisome proliferator-activated receptor agonists. We synthesized five top-ranking compounds designed by the generative model. Four of the compounds revealed nano- molar to low-micromolar receptor modulatory activity in cell-based assays. Apparently, the computational model intrinsically captured relevant chemical and biological knowledge without the need for explicit rules. The results of this"
+      },
+      "relations": {
+        "tache": [
+          "ConceptionDeNovo"
+        ],
+        "critere": [
+          "Synthetisabilite"
+        ]
+      },
+      "attributs": {
+        "principeIA": "Génération prospective de novo par modèle d'apprentissage profond sans règles explicites",
+        "application": "Agonistes des récepteurs activés par les proliférateurs de péroxysomes (PPAR)",
+        "validation": "essai biologique in vitro"
+      }
+    },
+    {
+      "id": "C_P25_1",
+      "contexte": "Q3-P25",
+      "source": "P25",
+      "resume": "L'intégration de l'IA générative et de la synthèse automatisée sur puce microfluidique a permis de synthétiser 61 % des designs et d'identifier 12 nouveaux agonistes de LXR actifs.",
+      "preuve": {
+        "chunk_id": "P25::u0005::1368-1766::35531713d7",
+        "extrait": "Study significance and outlook With 61% of the computational designs successfully synthesized and 12 novel LXR agonists with low-micromolar to sub-micromolar activity identified, the integrated de novo design platform shows promise for automating the DMTA cycle in drug discovery. By tailoring the model optimization to the available experimental pipeline, the benefits of rule-free de novo design,"
+      },
+      "relations": {
+        "tache": [
+          "ConceptionDeNovo",
+          "OptimisationMoleculaire"
+        ],
+        "critere": [
+          "Synthetisabilite"
+        ]
+      },
+      "attributs": {
+        "principeIA": "Couplage de l'optimisation générative sans règles et de la synthèse automatisée en microfluidique",
+        "application": "Agonistes du récepteur LXR",
+        "validation": "essai biologique in vitro"
+      }
+    },
+    {
+      "id": "C_P03_1",
+      "contexte": "Q4-P03",
+      "source": "P03",
+      "resume": "Les modèles génératifs souffrent d'un biais inhérent vers les distributions de leurs données d'apprentissage, ce qui restreint la diversité chimique et surexploite les chémotypes connus.",
+      "preuve": {
+        "chunk_id": "P03::u0011::1441-1878::e42c294f90",
+        "extrait": "constraints. Beyond these challenges, generative molecular design faces several fundamental limitations and risks that must be addressed for reliable translation. Models are inherently biased toward the statistical distributions of their training data, which can restrict chemical diversity and lead to overrepresentation of well-studied chemotypes while underexploring novel che- mical space, novel biological targets and underrepresent"
+      },
+      "relations": {
+        "tache": [
+          "ConceptionDeNovo"
+        ],
+        "limite": [
+          "BiaisDistributionApprentissage"
+        ]
+      },
+      "attributs": {
+        "principeIA": "Apprentissage statistique fondé sur des bases de données d'entraînement",
+        "validation": "revue"
+      }
+    },
+    {
+      "id": "C_P06_1",
+      "contexte": "Q4-P06",
+      "source": "P06",
+      "resume": "Le benchmark GuacaMol met en lumière que plusieurs tâches sont trop simples pour discriminer les modèles, soulignant l'importance de tâches plus complexes et de la mesure de l'efficacité d'échantillonnage.",
+      "preuve": {
+        "chunk_id": "P06::u0006::3853-4285::61b1beebe0",
+        "extrait": "d by most of the models. This indicates the necessity of harder tasks for benchmarking models for de novo molecular design in the future. An important aspect that will need further focus is the quality of the generated molecules, which is diﬃcult to measure objectively. Furthermore, depending on the requirements, time constraints or sample eﬃciency of diﬀerent models can become important and will require further attention. Also,"
+      },
+      "relations": {
+        "tache": [
+          "ConceptionDeNovo"
+        ],
+        "ressourceEvaluation": [
+          "BenchmarkGuacaMol"
+        ],
+        "critere": [
+          "EfficaciteEchantillonnage"
+        ]
+      },
+      "attributs": {
+        "principeIA": "Banc d'essai comparatif de modèles de novo face à des algorithmes génétiques",
+        "validation": "évaluation informatique"
+      }
+    },
+    {
+      "id": "C_P07_1",
+      "contexte": "Q4-P07",
+      "source": "P07",
+      "resume": "La plateforme de référence MOSES répond à l'absence de protocoles d'évaluation standardisés dans le domaine de la conception moléculaire générative.",
+      "preuve": {
+        "chunk_id": "P07::u0008::2140-2611::3324bab41d",
+        "extrait": "set with molecular structures, an implementation of baseline models, and metrics for their evaluation. While standardized comparative studies and test sets are essential for the progress of machine learning applications, the current ﬁeld of de novo drug design lacks evaluation protocols for generative machine learning models. Being on the intersection of mathematics, computer science, and chemistry, these applications are often too challenging to explore for research"
+      },
+      "relations": {
+        "tache": [
+          "ConceptionDeNovo"
+        ],
+        "ressourceEvaluation": [
+          "BenchmarkMOSES"
+        ],
+        "limite": [
+          "ManqueProtocolesEvaluationStandardises"
+        ]
+      },
+      "attributs": {
+        "principeIA": "Cadre unifié de données et de métriques d'évaluation pour modèles génératifs",
+        "validation": "évaluation informatique"
+      }
+    },
+    {
+      "id": "C_P21_1",
+      "contexte": "Q4-P21",
+      "source": "P21",
+      "resume": "Toutes les molécules chimiquement valides n'étant pas accessibles par synthèse, des approches intègrent la planification de voies synthétiques directement lors de la conception moléculaire.",
+      "preuve": {
+        "chunk_id": "P21::u0002::3379-3766::fb6b4d0e22",
+        "extrait": "the generation of valid molecules with desired properties, there is growing interest in the generation of synthesizable molecules, as not all chemically valid molecules are synthetically accessible. MoleculeChef (Bradshaw et al., 2019) was one of the ﬁrst neural models to cast the problem of molecular generation as the generation of one-step synthetic pathways, thus ensuring synthesiz"
+      },
+      "relations": {
+        "tache": [
+          "ConceptionDeNovo",
+          "OptimisationMoleculaire"
+        ],
+        "critere": [
+          "Synthetisabilite"
+        ],
+        "limite": [
+          "AccessibiliteSynthetiqueLimitee"
+        ]
+      },
+      "attributs": {
+        "principeIA": "Génération d'arbres de voies de synthèse sous contraintes de faisabilité",
+        "validation": "évaluation informatique"
+      }
+    },
+    {
+      "id": "C_P26_1",
+      "contexte": "Q4-P26",
+      "source": "P26",
+      "resume": "Le benchmark PMO montre que la plupart des modèles de pointe peinent à surpasser leurs prédécesseurs sous un budget strict d'appels à l'oracle en raison d'une efficacité d'échantillonnage insuffisante.",
+      "preuve": {
+        "chunk_id": "P26::u0001::1161-1586::c1412be9fb",
+        "extrait": ", to facilitate the transparent and reproducible evaluation of algorithmic advances in molecular optimization. This paper thoroughly investigates the performance of 25 molecular design algorithms on 23 single-objective (scalar) optimization tasks with a particular focus on sample efﬁciency. Our results show that most “state-of-the-art” methods fail to outperform their predecessors under a limited oracle budget allowing 10"
+      },
+      "relations": {
+        "tache": [
+          "OptimisationMoleculaire"
+        ],
+        "ressourceEvaluation": [
+          "BenchmarkPMO"
+        ],
+        "critere": [
+          "EfficaciteEchantillonnage"
+        ]
+      },
+      "attributs": {
+        "principeIA": "Évaluation comparative de 25 algorithmes sous contrainte de budget d'évaluation oracle",
+        "validation": "évaluation informatique"
+      }
+    },
+    {
+      "id": "C_P27_1",
+      "contexte": "Q4-P27",
+      "source": "P27",
+      "resume": "Biaiser la génération moléculaire par un outil de rétrosynthèse complet améliore la synthétisabilité des composés mais présente un coût de calcul important.",
+      "preuve": {
+        "chunk_id": "P27::u0005::4548-4916::141a3edd18",
+        "extrait": "Figure 1, there are more ways to improve synthesizability of de novo molecular generation algorithms. One promising approach is to bias the generation using a full CASP tool to evaluate synthesizability, instead of a proxy score (Figure 1f). The advantages are already described above; the disadvantage is the computational expense. While ASKCOS ﬁnds pathways in a few"
+      },
+      "relations": {
+        "tache": [
+          "ConceptionDeNovo"
+        ],
+        "critere": [
+          "Synthetisabilite"
+        ],
+        "limite": [
+          "AccessibiliteSynthetiqueLimitee"
+        ]
+      },
+      "attributs": {
+        "principeIA": "Guidage de la génération par outil d'analyse rétrosynthétique assistée par ordinateur (CASP)",
+        "validation": "évaluation informatique"
+      }
+    },
+    {
+      "id": "C_P28_1",
+      "contexte": "Q4-P28",
+      "source": "P28",
+      "resume": "Un banc d'essai basé sur le docking moléculaire via Smina met en évidence que même une fonction proxy simplifiée s'avère particulièrement difficile à optimiser pour les modèles génératifs.",
+      "preuve": {
+        "chunk_id": "P28::u0003::518-846::1a9a32261b",
+        "extrait": "poundshasserious limitations,40andsimilarity-basedmodels35areoftenchosenin commercialprojectsovermoleculardocking.41 However,the idea of our benchmark is that docking, even if simplistic, provestobechallengingforgenerativemodels.Oursetupaims to imitate real drug discovery scenarios by employing this simpledockingproxy. Docking"
+      },
+      "relations": {
+        "tache": [
+          "ConceptionDeNovo",
+          "OptimisationMoleculaire"
+        ],
+        "ressourceEvaluation": [
+          "BenchmarkDockingSmina"
+        ],
+        "critere": [
+          "ScoreDocking"
+        ]
+      },
+      "attributs": {
+        "principeIA": "Optimisation guidée par le score de docking moléculaire Smina",
+        "validation": "évaluation informatique"
+      }
+    },
+    {
+      "id": "C_P29_1",
+      "contexte": "Q4-P29",
+      "source": "P29",
+      "resume": "L'utilisation de modèles de rétrosynthèse comme oracle d'optimisation directe permet d'obtenir des molécules satisfaisant des profils multi-paramètres tout en garantissant leur accessibilité synthétique.",
+      "preuve": {
+        "chunk_id": "P29::u0011::4550-4912::b356bc3220",
+        "extrait": "thesis model,94 or by enforcing synthesizability design principles in the generative process itself (synthesizability- constrained generation).8–10 We show that with a suﬃciently sample-eﬃcient model, treating retrosynthesis models as an oracle is feasible, and generated molecules can satisfy multi- parameter optimization objectives while being synthesizable ("
+      },
+      "relations": {
+        "tache": [
+          "OptimisationMoleculaire"
+        ],
+        "critere": [
+          "Synthetisabilite",
+          "EfficaciteEchantillonnage"
+        ]
+      },
+      "attributs": {
+        "principeIA": "Optimisation guidée par modèle de rétrosynthèse exploité comme oracle",
+        "validation": "évaluation informatique"
+      }
+    },
+    {
+      "id": "C_P30_1",
+      "contexte": "Q4-P30",
+      "source": "P30",
+      "resume": "L'évaluation de 17 méthodes génératives montre des limites récurrentes, notamment une faible performance en criblage virtuel et une couverture restreinte de l'espace bioactif spécifique à la cible.",
+      "preuve": {
+        "chunk_id": "P30::u0001::784-1236::ea725a3543",
+        "extrait": "-lead optimization built on a large, structurally diverse dataset. Evaluation of 17 leading methods reveals persistent limitations, including weak virtual-screening performance, limited coverage of target-speciﬁc bioactive space, frequent high-risk structural motifs, poor target awareness, and reduced generalization to unseen proteins. Although some models improve three-dimensional conformation generation, they still struggle to produce active mole"
+      },
+      "relations": {
+        "tache": [
+          "ConceptionDeNovo",
+          "OptimisationMoleculaire"
+        ],
+        "limite": [
+          "BiaisDistributionApprentissage"
+        ]
+      },
+      "attributs": {
+        "principeIA": "Évaluation comparative multidimensionnelle de modèles génératifs basés sur la structure",
+        "validation": "évaluation informatique"
+      }
+    },
+    {
+      "id": "C_P04_1",
+      "contexte": "Q5-P04",
+      "source": "P04",
+      "resume": "L'évolution historique des modèles génératifs profonds s'est d'abord focalisée sur la génération de molécules valides en apprenant la grammaire et la sémantique chimique.",
+      "preuve": {
+        "chunk_id": "P04::u0005::0-407::310cad7e69",
+        "extrait": "from advances in deep generative models.47 Here, we describe their applications toward various design purposes. Generating valid small molecules As deep generative models for de novo small-molecule design were emerging, research initially focused on how to generate molecules with high validity, with a particular emphasis on the grammar and semantics of small molecules. In 2016, Go´ mez- Bombarelli et al."
+      },
+      "relations": {
+        "tache": [
+          "ConceptionDeNovo"
+        ]
+      },
+      "attributs": {
+        "principeIA": "Apprentissage de la grammaire et de la distribution probabiliste des molécules",
+        "validation": "revue"
+      }
+    }
+  ],
+  "abstentions": [
+    {
+      "source": "P05",
+      "raison": "Le document P05 fournit une table des matières et un inventaire quantitatif de Therapeutics Data Commons sans décrire le fonctionnement, les résultats spécifiques ou les limites détaillées d'une méthode pour étayer un constat bibliographique robuste."
+    },
+    {
+      "source": "P31",
+      "raison": "Les passages disponibles de P31 se limitent à une énumération générale de descripteurs et de représentations usuelles sans apporter d'évaluation informatique ou de validation expérimentale propre exploitable."
+    }
+  ],
+  "empreinte_contextes": "c2965518a7bfbc47fe12471177d831070c366c55f380556755ec0b6a80d8e451",
+  "empreinte_prompt": "dd40914185bdedc96a19e33884365179aeb5f84ccb97b74e3cd566eafd01a1c0",
+  "origine": {
+    "canal": "API Gemini",
+    "modele_demande": "gemini-3.8-flash",
+    "modele_retourne": "gemini-3.8-flash",
+    "identifiant": "",
+    "date": "2026-12-09T16:31:07Z",
+    "sdk": "2.34.0",
+    "usage": {
+      "initial_input_tokens": 15798,
+      "input_tokens_by_modality": [
+        {
+          "modality": "text",
+          "tokens": 15798
+        }
+      ],
+      "total_cached_tokens": 0,
+      "total_input_tokens": 15798,
+      "total_output_tokens": 12266,
+      "total_thought_tokens": 0,
+      "total_tokens": 28064,
+      "total_tool_use_tokens": 0
+    },
+    "ontologie_anterieure_utilisee": false,
+    "ancrage": "Citation intégrale copiée du passage réellement sélectionné ; propositions sémantiques conservées pour relecture.",
+    "statut": "Propositions Gemini avec citations contrôlées ; décisions humaines et relecture scientifique à effectuer."
+  }
+}

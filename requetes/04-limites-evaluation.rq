@@ -1,0 +1,11 @@
+PREFIX dd: <https://example.org/ia03/conception#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?publication ?limite ?ressource ?critere ?contexte ?page
+WHERE {
+  ?constat dd:source ?publication ; rdfs:comment ?contexte ; dd:pagePDF ?page .
+  OPTIONAL { ?constat dd:limite/rdfs:label ?limite }
+  OPTIONAL { ?constat dd:ressourceEvaluation/rdfs:label ?ressource }
+  OPTIONAL { ?constat dd:critere/rdfs:label ?critere }
+  FILTER(BOUND(?limite) || BOUND(?ressource) || BOUND(?critere))
+}
+ORDER BY ?publication ?page
