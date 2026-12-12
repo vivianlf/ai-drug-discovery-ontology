@@ -33,7 +33,7 @@ Setup and usage:
   .venv/bin/python scripts/desenhar.py
   .venv/bin/python scripts/verifier.py
 
-Edit the ontology in Protege and run desenhar.py to update the three graphs.
+Edit the ontology in Protege and run draw_diagram.py to update the three graphs.
 The existing MiniLM/Chroma RAG returns passages in memory. Only the local model,
 extraction and index cache is written; no query, report or result files are
 created. The example catalog selects five articles without removing other PDFs.
