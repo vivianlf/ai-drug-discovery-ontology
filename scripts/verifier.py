@@ -1,105 +1,91 @@
-"""Contrôle les sources, les citations, SHACL et les consultations SPARQL."""
-from itertools import combinations
+"""Validate OWL and its evidence; print a summary without saving queries or results."""
+from pathlib import Path
 import csv
 import hashlib
 import json
+import re
 from pypdf import PdfReader
-from rdflib import Graph
-from rdflib.namespace import RDF, RDFS, OWL
+from rdflib import Graph,Namespace,URIRef
+from rdflib.collection import Collection
+from rdflib.namespace import RDF,RDFS,OWL
+from owlrl import DeductiveClosure,OWLRL_Semantics
 from pyshacl import validate
-from owlrl import DeductiveClosure, OWLRL_Semantics
-from construire import RACINE, DD
 
-
-def illustrer_scenario(g, lignes, nom):
-    constats = sorted({ligne.asdict()['constat'] for ligne in lignes})[:3]
-    selection = set(constats)
-    for c in constats:
-        selection.update(o for _,o in g.predicate_objects(c) if (o, RDF.type, OWL.NamedIndividual) in g)
-    sortie = ['flowchart LR']
-    for sujet in sorted(selection):
-        libelle = str(g.value(sujet, RDFS.label))
-        if sujet in constats:
-            libelle += ' · PDF p. '+str(g.value(sujet, DD.pagePDF))
-            validation = g.value(sujet, DD.validation)
-            if validation:
-                libelle += ' · '+str(validation)
-        libelle = libelle.replace('"', "'").replace('<', '&lt;').replace('>', '&gt;').replace('\n',' ')
-        sortie.append(f'    {str(sujet).split("#")[-1]}["{libelle}"]')
-    for c in constats:
-        for p,o in sorted(g.predicate_objects(c)):
-            if o in selection:
-                sortie.append(f'    {str(c).split("#")[-1]} -->|{str(p).split("#")[-1]}| {str(o).split("#")[-1]}')
-    (RACINE/'graphe'/f'{nom}.mmd').write_text('\n'.join(sortie)+'\n')
+ROOT=Path(__file__).resolve().parents[1]
+D=Namespace('https://example.org/ia03/conception#')
+CLASSES=set('DrugDiscoveryTask MolecularDesign MolecularOptimization DesignApproach MolecularRepresentation AIModel GenerativeModel PredictiveModel ComputationalMethod LearningStrategy MolecularProperty OptimizationObjective DesignConstraint Dataset SoftwareTool EvaluationMetric ScientificPublication'.split())
+PROPERTIES=set('supportsTask usesMethod usesLearningStrategy usesRepresentation trainedOn evaluatedUsing describedIn usesApproach hasConstraint predictsProperty hasObjective optimizesProperty implementsModel implementsMethod'.split())
 
 
 def verifier():
-    g = Graph().parse(RACINE/'ontologie/conception-moleculaire.owl', format='xml')
-    resultat = json.loads((RACINE/'resultats/rag/generation.json').read_text())
-    ctx = json.loads((RACINE/'resultats/rag/contextes.json').read_text())
-    with (RACINE/'donnees/publications.csv').open(encoding='utf-8-sig', newline='') as f:
-        pubs = {p['identifiant']: p for p in csv.DictReader(f) if p['etat'] == 'disponible'}
-    lecteurs = {}
-    for identifiant, p in pubs.items():
-        fichier = RACINE/p['fichier']
-        assert fichier.resolve().is_relative_to((RACINE/'articles').resolve())
-        assert hashlib.sha256(fichier.read_bytes()).hexdigest() == p['sha256'], identifiant
-        lecteurs[identifiant] = PdfReader(fichier)
-        assert len(lecteurs[identifiant].pages) == int(p['pages']), identifiant
-    constats = [c for c in resultat['constats'] if (DD[c['id']], RDF.type, DD.ConstatBibliographique) in g]
-    if not constats:
-        raise ValueError('Aucun constat représenté dans le graphe.')
-    pages = {}
-    for c in constats:
-        preuve = c['preuve']
-        h = next(h for h in ctx[c['contexte']]['hits'] if h['chunk_id'] == preuve['chunk_id'])
-        assert h['source_id'] == c['source'] and h['document_sha256'] == pubs[c['source']]['sha256']
-        cle = c['source'], h['page']
-        if cle not in pages:
-            pages[cle] = ' '.join((lecteurs[c['source']].pages[h['page']-1].extract_text() or '').split())
-        assert pages[cle][h['char_start']:h['char_end']] == h['text'], c['id']
-        empreinte = hashlib.sha256(json.dumps([h['document_sha256'], h['text']], ensure_ascii=False, sort_keys=True).encode()).hexdigest()[:10]
-        assert h['chunk_id'].endswith('::'+empreinte), c['id']
-        assert preuve['extrait'].strip() and preuve['extrait'] in h['text'], c['id']
-        assert str(g.value(DD[c['id']], DD.citation)) == preuve['extrait']
-        assert str(g.value(DD[c['id']], DD.idPassage)) == h['chunk_id']
-        assert int(g.value(DD[c['id']], DD.pagePDF)) == h['page']
-        assert g.value(DD[c['id']], DD.source) == DD[c['source']]
-    formes = Graph().parse(RACINE/'ontologie/contraintes.ttl')
-    conforme, _, rapport = validate(g, shacl_graph=formes, inference='rdfs')
-    assert conforme, rapport
-    negatif = Graph(); negatif += g
-    negatif.remove((DD[constats[0]['id']], DD.source, None))
-    assert not validate(negatif, shacl_graph=formes, inference='rdfs')[0], 'Source manquante non détectée.'
-    infere = Graph(); infere += g
-    source_exemple = DD[constats[0]['source']]
-    infere.remove((source_exemple, RDF.type, DD.Publication))
-    DeductiveClosure(OWLRL_Semantics).expand(infere)
-    assert (source_exemple, RDF.type, DD.Publication) in infere, 'Inférence depuis la portée de source attendue.'
-    classes = [DD[p['id']] for p in resultat['propositions'] if p['nature'] == 'classe']
-    for a, b in combinations(classes, 2):
-        assert not (set(infere.subjects(RDF.type, a)) & set(infere.subjects(RDF.type, b))), (a, b)
-    bilan = [f'{len(pubs)} PDF : empreintes et pagination vérifiées.',
-             f'{len(constats)} constats : passages, offsets, citations et provenance vérifiés dans les PDF.',
-             'SHACL conforme ; contrôle négatif sans source refusé.',
-             'Inférence OWL 2 RL depuis la portée de source vérifiée ; catégories disjointes sans recoupement.']
-    sortie = RACINE/'resultats/sparql'; sortie.mkdir(parents=True, exist_ok=True)
-    for fichier in sorted((RACINE/'requetes').glob('*.rq')):
-        reponse = g.query(fichier.read_text()); lignes = list(reponse)
-        if fichier.stem.startswith('scenario-') and not lignes:
-            raise ValueError(f'Scénario sans données : {fichier.name}. Revoir les passages et la génération.')
-        with (sortie/(fichier.stem+'.csv')).open('w', encoding='utf-8-sig', newline='') as f:
-            w = csv.writer(f); w.writerow(str(v) for v in reponse.vars)
-            w.writerows([[str(v).removeprefix(str(DD)) if v is not None else '' for v in ligne] for ligne in lignes])
-        bilan.append(f'{fichier.name} : {len(lignes)} lignes.')
-        if fichier.stem.startswith('scenario-'):
-            illustrer_scenario(g, lignes, fichier.stem)
-    bilan += [f'{len(g)} triplets ; résultats SPARQL dans resultats/sparql/.',
-              'Une absence dans ce graphe signifie non documenté ici, pas impossible dans le monde.',
-              'Le brouillon technique ne constitue pas une validation scientifique humaine.']
-    (RACINE/'documentation/validation.txt').write_text('\n'.join(bilan)+'\n')
-    print('\n'.join(bilan))
+    g=Graph().parse(ROOT/'ontologie/conception-moleculaire.owl')
+    classes={c for c in g.subjects(RDF.type,OWL.Class) if isinstance(c,URIRef) and c!=OWL.Thing}
+    assert classes=={D[c] for c in CLASSES}
+    assert set(g.subjects(RDF.type,OWL.ObjectProperty))=={D[p] for p in PROPERTIES}
+    parents={D.MolecularDesign:D.DrugDiscoveryTask,D.MolecularOptimization:D.MolecularDesign,
+        D.GenerativeModel:D.AIModel,D.PredictiveModel:D.AIModel}
+    for c in classes:assert set(g.objects(c,RDFS.subClassOf))=={parents.get(c,OWL.Thing)}
+    assert not list(g.triples((None,OWL.disjointWith,None)))
+    assert not list(g.subjects(RDF.type,OWL.AllDisjointClasses))
+    def typed(node,cls):
+        return any(cls in set(g.transitive_objects(t,RDFS.subClassOf)) for t in g.objects(node,RDF.type))
+    for prop in g.subjects(RDF.type,OWL.ObjectProperty):
+        domains=list(g.objects(prop,RDFS.domain));ranges=list(g.objects(prop,RDFS.range))
+        assert len(domains)==len(ranges)==1
+        domain=domains[0];allowed=list(Collection(g,g.value(domain,OWL.unionOf))) if g.value(domain,OWL.unionOf) else [domain]
+        if prop==D.supportsTask:assert set(allowed)=={D.AIModel,D.SoftwareTool}
+        for s,o in g.subject_objects(prop):
+            assert any(typed(s,c) for c in allowed),(s,prop,'domain')
+            assert typed(o,ranges[0]),(prop,o,'range')
+    individuals=set(g.subjects(RDF.type,OWL.NamedIndividual))
+    assert not classes&individuals
+    for i in individuals:assert g.value(i,RDFS.label) and any(t in classes for t in g.objects(i,RDF.type))
+    with (ROOT/'donnees/publications.csv').open(encoding='utf-8-sig',newline='') as f:
+        pubs={r['identifiant']:r for r in csv.DictReader(f) if r['etat']=='disponible'}
+    assert len(pubs)==5 and set(g.subjects(RDF.type,D.ScientificPublication))=={D[id] for id in pubs}
+    readers={}
+    for id,pub in pubs.items():
+        path=ROOT/pub['fichier'];assert path.resolve().is_relative_to((ROOT/'articles').resolve())
+        assert hashlib.sha256(path.read_bytes()).hexdigest()==pub['sha256']
+        assert str(g.value(D[id],D.catalogSHA256))==pub['sha256']
+        readers[id]=PdfReader(path);assert len(readers[id].pages)==int(pub['pages'])
+    pages={};supported=set();passages=set();sources=set()
+    for ax in g.subjects(RDF.type,OWL.Axiom):
+        triple=tuple(g.value(ax,p) for p in (OWL.annotatedSource,OWL.annotatedProperty,OWL.annotatedTarget))
+        assert triple in g
+        assert str(g.value(ax,D.evidenceStatus))=='SUPPORTED'
+        source=str(g.value(ax,D.evidenceSource)).removeprefix(str(D));assert source in pubs
+        page=int(g.value(ax,D.evidencePage));chunk=str(g.value(ax,D.evidenceChunk));quote=str(g.value(ax,D.evidenceQuote))
+        assert chunk.startswith(source+'::')
+        match=re.search(r'::(\d+)-(\d+)::([0-9a-f]{10})$',chunk);assert match,chunk
+        key=(source,page)
+        if key not in pages:pages[key]=' '.join((readers[source].pages[page-1].extract_text() or '').split())
+        a,b=int(match[1]),int(match[2]);assert pages[key][a:b]==quote,chunk
+        digest=hashlib.sha256(json.dumps([pubs[source]['sha256'],quote],ensure_ascii=False,sort_keys=True).encode()).hexdigest()[:10]
+        assert digest==match[3],chunk
+        supported.add(triple);passages.add(chunk);sources.add(source)
+    assert sources==set(pubs)
+    for s,p,o in g:
+        if p in {D[x] for x in PROPERTIES}:assert (s,p,o) in supported
+        if p==RDF.type and s in individuals and o in classes and o!=D.ScientificPublication:assert (s,p,o) in supported
+        for node in (s,p,o):
+            if isinstance(node,URIRef) and str(node).startswith(str(D)):assert (node,RDF.type,None) in g,node
+    shapes=Graph().parse(ROOT/'ontologie/contraintes.ttl')
+    ok,_,report=validate(g,shacl_graph=shapes,inference='rdfs');assert ok,report
+    negative=Graph();negative+=g
+    negative.remove((next(g.subjects(RDF.type,OWL.Axiom)),D.evidenceSource,None))
+    assert not validate(negative,shacl_graph=shapes,inference='rdfs')[0]
+    inferred=Graph();inferred+=g;DeductiveClosure(OWLRL_Semantics).expand(inferred)
+    assert not list(inferred.subjects(RDF.type,OWL.Nothing))
+    assert (D.MolDQN,RDF.type,D.GenerativeModel) in g and (D.MolDQN,RDF.type,D.AIModel) in inferred
+    assert (D.REINVENT4,RDF.type,D.AIModel) not in inferred
+    counts={c:len({i for i in individuals if (i,RDF.type,D[c]) in inferred}) for c in ['GenerativeModel','PredictiveModel','MolecularDesign','MolecularOptimization','ScientificPublication']}
+    summary=dict(classes=len(classes),object_properties=len(PROPERTIES),individuals=len(individuals),triples=len(g),
+        publications=sorted(pubs),supported_assertions=len(supported),evidence_passages=len(passages),
+        instances_inferred=counts,shacl='PASS',owlrl='PASS',negative_missing_source='PASS')
+    print(json.dumps(summary,ensure_ascii=False,indent=2))
+    return summary
 
 
-if __name__ == '__main__':
+if __name__=='__main__':
     verifier()

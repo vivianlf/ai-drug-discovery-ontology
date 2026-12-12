@@ -1,8 +1,8 @@
-Modules originaux du tutoriel RAG de l’enseignant, conservés sans modification.
+Original teacher-provided RAG modules, reused without modification:
 
-rag_complet/pipeline.py : extraction, embeddings, Chroma et recherche.
-rag_complet/ingenierie.py : contrôles des propositions et décisions.
-rag_pas_a_pas/rag.py : extraction et fonctions communes.
+  rag_complet/pipeline.py — extraction, embeddings, Chroma and hybrid retrieval.
+  rag_pas_a_pas/rag.py    — normalization, PDF extraction and lexical retrieval.
 
-Ces fichiers sont les dépendances du parcours, pas un ancien résultat.
-Le document de référence est documentation/tutoriel-rag-utc.pdf.
+The current workflow uses scripts/rag.py and pipeline.ipynb. Passages are returned
+in memory; extraction, model weights and indexes use only the local Git-ignored
+cache. Original French comments are retained.

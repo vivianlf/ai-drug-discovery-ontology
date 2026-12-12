@@ -1,18 +1,53 @@
-flowchart LR
-    Publication["Publication"]
-    ConstatBibliographique["Constat bibliographique"]
-    ApprocheIA["Approche IA"]
-    TacheConception["Tâche de conception"]
-    RepresentationMoleculaire["Représentation moléculaire"]
-    RessourceEvaluation["Ressource d'évaluation"]
-    CritereEvaluation["Critère d'évaluation"]
-    Limite["Limite"]
-    ConstatBibliographique -->|source| Publication
-    ConstatBibliographique -->|approche| ApprocheIA
-    ConstatBibliographique -->|tache| TacheConception
-    ConstatBibliographique -->|entree| RepresentationMoleculaire
-    ConstatBibliographique -->|sortie| RepresentationMoleculaire
-    ConstatBibliographique -->|discuteRepresentation| RepresentationMoleculaire
-    ConstatBibliographique -->|ressourceEvaluation| RessourceEvaluation
-    ConstatBibliographique -->|critere| CritereEvaluation
-    ConstatBibliographique -->|limite| Limite
+classDiagram
+    direction LR
+    class Thing["owl:Thing"]
+    class AIModel
+    class ComputationalMethod
+    class Dataset
+    class DesignApproach
+    class DesignConstraint
+    class DrugDiscoveryTask
+    class EvaluationMetric
+    class GenerativeModel
+    class LearningStrategy
+    class MolecularDesign
+    class MolecularOptimization
+    class MolecularProperty
+    class MolecularRepresentation
+    class OptimizationObjective
+    class PredictiveModel
+    class ScientificPublication
+    class SoftwareTool
+    Thing <|-- AIModel
+    Thing <|-- ComputationalMethod
+    Thing <|-- Dataset
+    Thing <|-- DesignApproach
+    Thing <|-- DesignConstraint
+    Thing <|-- DrugDiscoveryTask
+    Thing <|-- EvaluationMetric
+    AIModel <|-- GenerativeModel
+    Thing <|-- LearningStrategy
+    DrugDiscoveryTask <|-- MolecularDesign
+    MolecularDesign <|-- MolecularOptimization
+    Thing <|-- MolecularProperty
+    Thing <|-- MolecularRepresentation
+    Thing <|-- OptimizationObjective
+    AIModel <|-- PredictiveModel
+    Thing <|-- ScientificPublication
+    Thing <|-- SoftwareTool
+    AIModel --> ScientificPublication : describedIn
+    AIModel --> EvaluationMetric : evaluatedUsing
+    MolecularDesign --> DesignConstraint : hasConstraint
+    MolecularOptimization --> OptimizationObjective : hasObjective
+    SoftwareTool --> ComputationalMethod : implementsMethod
+    SoftwareTool --> AIModel : implementsModel
+    OptimizationObjective --> MolecularProperty : optimizesProperty
+    PredictiveModel --> MolecularProperty : predictsProperty
+    AIModel --> DrugDiscoveryTask : supportsTask
+    SoftwareTool --> DrugDiscoveryTask : supportsTask
+    AIModel --> Dataset : trainedOn
+    MolecularDesign --> DesignApproach : usesApproach
+    AIModel --> LearningStrategy : usesLearningStrategy
+    AIModel --> ComputationalMethod : usesMethod
+    AIModel --> MolecularRepresentation : usesRepresentation
+    note for AIModel "supportsTask has domain AIModel UNION SoftwareTool. Generative and predictive models may overlap."

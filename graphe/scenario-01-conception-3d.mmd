@@ -1,23 +1,52 @@
 flowchart LR
-    C_P12_1["C_P12_1 — P12 · PDF p. 1 · évaluation informatique"]
-    C_P19_1["C_P19_1 — P19 · PDF p. 2 · évaluation informatique"]
-    C_P20_1["C_P20_1 — P20 · PDF p. 7 · évaluation informatique"]
-    ConceptionDeNovo["Conception de novo"]
-    ConceptionLinker["Conception de linkers"]
-    ModeleDiffusionEquivariant["Modèle de diffusion équivariant"]
-    NuagePoints3D["Nuage de points atomiques 3D"]
-    P12["DiffSBDD"]
-    P19["TargetDiff"]
-    P20["DiffLinker"]
-    C_P12_1 -->|approche| ModeleDiffusionEquivariant
-    C_P12_1 -->|discuteRepresentation| NuagePoints3D
-    C_P12_1 -->|source| P12
-    C_P12_1 -->|tache| ConceptionDeNovo
-    C_P19_1 -->|approche| ModeleDiffusionEquivariant
-    C_P19_1 -->|discuteRepresentation| NuagePoints3D
-    C_P19_1 -->|source| P19
-    C_P19_1 -->|tache| ConceptionDeNovo
-    C_P20_1 -->|approche| ModeleDiffusionEquivariant
-    C_P20_1 -->|discuteRepresentation| NuagePoints3D
-    C_P20_1 -->|source| P20
-    C_P20_1 -->|tache| ConceptionLinker
+    %% Scenario 1: structure-based molecular design
+    %% Nodes are actual individuals; classes appear in brackets. Pxx p.N denotes OWL axiom evidence annotations.
+    subgraph sources["Example publications"]
+        P10["P10<br/>Reinvent 4: Modern AI–driven generative molecule design<br/>[ScientificPublication]"]
+        P19["P19<br/>3D Equivariant Diffusion for Target-Aware Molecule Generation and Affinity Prediction<br/>[ScientificPublication]"]
+        P20["P20<br/>Equivariant 3D-conditional diffusion model for molecular linker design<br/>[ScientificPublication]"]
+    end
+    subgraph models["Models and software tools"]
+        DiffLinker["Diff Linker<br/>[GenerativeModel]<br/>P20 p.1"]
+        REINVENTGenerator["REINVENTGenerator<br/>[GenerativeModel]<br/>P10 p.9"]
+        TargetDiff["Target Diff<br/>[GenerativeModel]<br/>P19 p.2"]
+    end
+    subgraph tasks["Tasks and case studies"]
+        DiffLinkerIMPDHDesign_P20["Fragment linking for IMPDH (P20)<br/>[MolecularDesign]<br/>P20 p.5"]
+        DiffLinkerPocketLinking["Diff Linker Pocket Linking<br/>[MolecularDesign]<br/>P20 p.2"]
+        REINVENTPDK1Design_P10["REINVENT design for PDK1 (P10)<br/>[MolecularDesign]<br/>P10 p.12,13"]
+        TargetDiffDeNovoDesign["Target Diff De Novo Design<br/>[MolecularDesign]<br/>P19 p.2"]
+    end
+    subgraph data["Methods, representations, objectives and properties"]
+        AtomicCoordinates3D["Atomic Coordinates3D<br/>[MolecularRepresentation]<br/>P19 p.2"]
+        CrossDocked2020["Cross Docked2020<br/>[Dataset]<br/>P19 p.6"]
+        Diffusion["Diffusion<br/>[ComputationalMethod]<br/>P19 p.2"]
+        PocketsDataset["Pockets Dataset<br/>[Dataset]<br/>P20 p.3"]
+        SMILES["SMILES<br/>[MolecularRepresentation]<br/>P10 p.2"]
+        StructureBasedDesign["Structure Based Design<br/>[DesignApproach]<br/>P20 p.2"]
+    end
+    DiffLinker -->|"describedIn<br/>P20 p.1"| P20
+    DiffLinker -->|"supportsTask<br/>P20 p.5"| DiffLinkerIMPDHDesign_P20
+    DiffLinker -->|"supportsTask<br/>P20 p.2"| DiffLinkerPocketLinking
+    DiffLinker -->|"trainedOn<br/>P20 p.3"| PocketsDataset
+    DiffLinker -->|"usesMethod<br/>P20 p.1"| Diffusion
+    DiffLinker -->|"usesRepresentation<br/>P20 p.2"| AtomicCoordinates3D
+    DiffLinkerIMPDHDesign_P20 -->|"usesApproach<br/>P20 p.5"| StructureBasedDesign
+    DiffLinkerPocketLinking -->|"usesApproach<br/>P20 p.2"| StructureBasedDesign
+    REINVENTGenerator -->|"describedIn<br/>P10 p.9"| P10
+    REINVENTGenerator -->|"supportsTask<br/>P10 p.12,13"| REINVENTPDK1Design_P10
+    REINVENTGenerator -->|"usesRepresentation<br/>P10 p.2"| SMILES
+    REINVENTPDK1Design_P10 -->|"usesApproach<br/>P10 p.13"| StructureBasedDesign
+    TargetDiff -->|"describedIn<br/>P19 p.2"| P19
+    TargetDiff -->|"supportsTask<br/>P19 p.2"| TargetDiffDeNovoDesign
+    TargetDiff -->|"trainedOn<br/>P19 p.6"| CrossDocked2020
+    TargetDiff -->|"usesMethod<br/>P19 p.2"| Diffusion
+    TargetDiff -->|"usesRepresentation<br/>P19 p.2"| AtomicCoordinates3D
+    TargetDiffDeNovoDesign -->|"usesApproach<br/>P19 p.2"| StructureBasedDesign
+    legend["Solid edges are object properties asserted in OWL.<br/>Classes and page references in labels summarize types and evidence annotations.<br/>The graphs summarize computational evidence, not new experimental validation."]
+    classDef source fill:#e8eefb,stroke:#4267a4;
+    classDef model fill:#e8f4ec,stroke:#39734b;
+    classDef case fill:#fff3db,stroke:#9b7626;
+    class P10,P19,P20 source
+    class DiffLinker,REINVENTGenerator,TargetDiff model
+    class DiffLinkerIMPDHDesign_P20,DiffLinkerPocketLinking,REINVENTPDK1Design_P10,TargetDiffDeNovoDesign case

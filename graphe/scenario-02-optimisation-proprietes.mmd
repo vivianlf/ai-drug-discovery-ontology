@@ -1,0 +1,68 @@
+flowchart LR
+    %% Scenario 2: property-driven molecular optimization
+    %% Nodes are actual individuals; classes appear in brackets. Pxx p.N denotes OWL axiom evidence annotations.
+    subgraph sources["Example publications"]
+        P10["P10<br/>Reinvent 4: Modern AI–driven generative molecule design<br/>[ScientificPublication]"]
+        P17["P17<br/>MolGAN: An implicit generative model for small molecular graphs<br/>[ScientificPublication]"]
+        P18["P18<br/>Optimization of Molecules via Deep Reinforcement Learning<br/>[ScientificPublication]"]
+    end
+    subgraph models["Models and software tools"]
+        MolDQN["MolDQN<br/>[GenerativeModel]<br/>P18 p.1,9"]
+        MolGANRewardPredictor["Mol GANReward Predictor<br/>[PredictiveModel]<br/>P17 p.3"]
+        REINVENT4["REINVENT4<br/>[SoftwareTool]<br/>P10 p.1"]
+        REINVENTGenerator["REINVENTGenerator<br/>[GenerativeModel]<br/>P10 p.9"]
+    end
+    subgraph tasks["Tasks and case studies"]
+        MolDQNLogPOptimization["Mol DQNLog POptimization<br/>[MolecularOptimization]<br/>P18 p.5"]
+        MolDQNQEDSimilarityOptimization["Mol DQNQEDSimilarity Optimization<br/>[MolecularOptimization]<br/>P18 p.1"]
+        REINVENTScoringOptimization["REINVENTScoring Optimization<br/>[MolecularOptimization]<br/>P10 p.9"]
+    end
+    subgraph data["Methods, representations, objectives and properties"]
+        ChemicalValidity["Chemical Validity<br/>[DesignConstraint]<br/>P18 p.1"]
+        CurriculumLearning["Curriculum Learning<br/>[LearningStrategy]<br/>P10 p.1"]
+        DeepQLearning["Deep QLearning<br/>[ComputationalMethod]<br/>P18 p.4"]
+        DrugLikenessQED["Drug Likeness QED<br/>[MolecularProperty]<br/>P18 p.5"]
+        ECFP["ECFP<br/>[MolecularRepresentation]<br/>P18 p.4,9"]
+        ImproveSyntheticAccessibility["Improve Synthetic Accessibility<br/>[OptimizationObjective]<br/>P10 p.11"]
+        MaintainMolecularSimilarity["Maintain Molecular Similarity<br/>[OptimizationObjective]<br/>P18 p.1"]
+        MaximizeDrugLikeness["Maximize Drug Likeness<br/>[OptimizationObjective]<br/>P18 p.1"]
+        MaximizePenalizedLogP["Maximize Penalized Log P<br/>[OptimizationObjective]<br/>P18 p.5"]
+        PenalizedLogP["Penalized Log P<br/>[MolecularProperty]<br/>P18 p.5"]
+        ReinforcementLearning["Reinforcement Learning<br/>[LearningStrategy]<br/>P18 p.1"]
+        SMILES["SMILES<br/>[MolecularRepresentation]<br/>P10 p.2"]
+        SimilarityToStartingMolecule["Similarity To Starting Molecule<br/>[MolecularProperty]<br/>P18 p.1"]
+        SyntheticAccessibility["Synthetic Accessibility<br/>[MolecularProperty]<br/>P10 p.11"]
+        TransferLearning["Transfer Learning<br/>[LearningStrategy]<br/>P10 p.1"]
+    end
+    ImproveSyntheticAccessibility -->|"optimizesProperty<br/>P10 p.11"| SyntheticAccessibility
+    MaintainMolecularSimilarity -->|"optimizesProperty<br/>P18 p.1"| SimilarityToStartingMolecule
+    MaximizeDrugLikeness -->|"optimizesProperty<br/>P18 p.1"| DrugLikenessQED
+    MaximizePenalizedLogP -->|"optimizesProperty<br/>P18 p.5"| PenalizedLogP
+    MolDQN -->|"describedIn<br/>P18 p.1"| P18
+    MolDQN -->|"supportsTask<br/>P18 p.5"| MolDQNLogPOptimization
+    MolDQN -->|"supportsTask<br/>P18 p.1"| MolDQNQEDSimilarityOptimization
+    MolDQN -->|"usesLearningStrategy<br/>P18 p.1"| ReinforcementLearning
+    MolDQN -->|"usesMethod<br/>P18 p.4"| DeepQLearning
+    MolDQN -->|"usesRepresentation<br/>P18 p.4"| ECFP
+    MolDQNLogPOptimization -->|"hasConstraint<br/>P18 p.1"| ChemicalValidity
+    MolDQNLogPOptimization -->|"hasObjective<br/>P18 p.5"| MaximizePenalizedLogP
+    MolDQNQEDSimilarityOptimization -->|"hasConstraint<br/>P18 p.1"| ChemicalValidity
+    MolDQNQEDSimilarityOptimization -->|"hasObjective<br/>P18 p.1"| MaintainMolecularSimilarity
+    MolDQNQEDSimilarityOptimization -->|"hasObjective<br/>P18 p.1"| MaximizeDrugLikeness
+    MolGANRewardPredictor -->|"describedIn<br/>P17 p.3"| P17
+    MolGANRewardPredictor -->|"predictsProperty<br/>P17 p.3"| SyntheticAccessibility
+    REINVENT4 -->|"implementsModel<br/>P10 p.1,9"| REINVENTGenerator
+    REINVENTGenerator -->|"describedIn<br/>P10 p.9"| P10
+    REINVENTGenerator -->|"supportsTask<br/>P10 p.9"| REINVENTScoringOptimization
+    REINVENTGenerator -->|"usesLearningStrategy<br/>P10 p.1"| CurriculumLearning
+    REINVENTGenerator -->|"usesLearningStrategy<br/>P10 p.1"| ReinforcementLearning
+    REINVENTGenerator -->|"usesLearningStrategy<br/>P10 p.1"| TransferLearning
+    REINVENTGenerator -->|"usesRepresentation<br/>P10 p.2"| SMILES
+    REINVENTScoringOptimization -->|"hasObjective<br/>P10 p.11"| ImproveSyntheticAccessibility
+    legend["Solid edges are object properties asserted in OWL.<br/>Classes and page references in labels summarize types and evidence annotations.<br/>The graphs summarize computational evidence, not new experimental validation."]
+    classDef source fill:#e8eefb,stroke:#4267a4;
+    classDef model fill:#e8f4ec,stroke:#39734b;
+    classDef case fill:#fff3db,stroke:#9b7626;
+    class P10,P17,P18 source
+    class MolDQN,MolGANRewardPredictor,REINVENT4,REINVENTGenerator model
+    class MolDQNLogPOptimization,MolDQNQEDSimilarityOptimization,REINVENTScoringOptimization case

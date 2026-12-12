@@ -1,76 +1,46 @@
-IA03 — Conception moléculaire par IA : RAG et API Gemini
+IA03 — AI-driven molecular design ontology
 
-Le pipeline est décrit dans pipeline.ipynb : PDF → passages → recherche → Gemini →
-brouillon OWL rempli → consultations SPARQL et deux scénarios d’utilisation.
+The current ontology contains 17 domain classes and 14 object properties.
+ModelArchitecture, the Molecule hierarchy and BiologicalTarget are temporarily
+excluded. MolecularDesign already expresses the general design task;
+OptimizationObjective represents concrete goals such as improving QED or
+synthetic accessibility. No separate research-objective class is introduced.
 
-Installation et configuration
+The populated examples use five articles:
+  P10 REINVENT4; P17 MolGAN; P18 MolDQN; P19 TargetDiff; P20 DiffLinker.
+The complete library of 31 PDFs remains available in articles/.
+
+  ontologie/  Main OWL file and SHACL constraints; the project's data source.
+  graphe/     Class diagram and two scenarios, with individuals and source pages.
+  articles/   Complete article library, preserved.
+  donnees/    Five-article example catalog and RAG questions.
+  scripts/    RAG, optional Gemini, graph generation and OWL validation.
+
+The scenario graphs show assertions present in OWL. Classes appear in node
+labels; Pxx p.N identifies evidence recorded in axiom annotations. Scenario 1
+connects structure-based design tasks to models, methods, representations and
+datasets. Scenario 2 connects reinforcement learning and molecular optimization
+to objectives, properties and constraints. The ontology retains source quotes
+and page references. Scientific interpretation remains a draft for human review.
+
+Setup and usage:
 
   python3 -m venv .venv
   .venv/bin/python -m pip install -r requirements.txt
-
-Copier .env.example vers .env, puis renseigner GEMINI_API_KEY et GEMINI_MODEL.
-Création d’une clé API : https://aistudio.google.com/apikey.
-Le fichier .env contient la configuration locale et est ignoré par Git.
-Le modèle .env.example ne contient aucune clé.
-Sous Windows, remplacer .venv/bin/python par .venv\Scripts\python.exe.
-
   .venv/bin/python -m jupyter lab pipeline.ipynb
 
-Exécuter les cellules dans l’ordre avec le Python de cet environnement.
-Les poids MiniLM sont téléchargés au premier lancement. Les passages choisis
-sont envoyés à Gemini ; extraction, embeddings, index et SPARQL restent locaux.
-Une nouvelle génération consomme le quota de la clé configurée.
-
-Pour réinitialiser l’exécution, définir NETTOYER=True dans la cellule dédiée,
-l’exécuter une fois, puis rétablir False. Cette opération supprime les sorties,
-dont les décisions de révision, et l’index calculé. Les PDF, la configuration
-locale et les poids du modèle sont conservés.
-Une réponse Gemini peut être réutilisée lorsque le modèle, le prompt et le
-contexte sont identiques. Une réponse invalide doit être examinée avant tout
-nouvel appel.
-
-Organisation
-
-  articles/          31 PDF retenus.
-  donnees/           Catalogue, cinq questions, annotations et gabarit du modèle.
-  resultats/rag/     Contextes, prompt, réponse brute Gemini, candidats et décisions.
-  resultats/sparql/  Réponses CSV aux cinq CQs et aux deux scénarios.
-  ontologie/         Un OWL rempli et les contraintes SHACL.
-  graphe/            Schéma et deux scénarios remplis en Mermaid.
-  requetes/          Consultations SPARQL.
-  scripts/           Appel Gemini, conversion OWL et vérifications.
-  documentation/    Rapport, scénarios, validation et tutoriel original.
-
-Stockage et scénarios
-
-Le fichier OWL conserve les classes, propriétés et individus ; il s’ouvre dans
-Protégé. RDFLib charge ce fichier et exécute les consultations SPARQL.
-Les fichiers JSON et CSV conservent la provenance de la génération.
-
-1. Choisir une approche à partir des représentations 3D décrites.
-2. Examiner les applications et leurs validations expérimentales rapportées.
-
-Chaque scénario a une consultation, un CSV, un graphe Mermaid et une description
-avec les résultats effectivement trouvés dans documentation/scenarios-utilisation.txt.
-
-Brouillon et relecture
-
-Gemini propose des définitions et des constats associés à des références de
-passages. Les citations sont copiées depuis les textes indexés ; les contrôles
-vérifient la structure, les sources et les relations. Le résultat initial porte
-le statut de brouillon, soumis à validation scientifique. Chaque proposition
-et constat est marqué a_revoir dans resultats/rag/decisions.csv.
-
-Après relecture : renseigner décision, justification et auteur, puis mettre
-VERSION_REVISEE=True dans la cellule de construction. Les rejets d’éléments du
-gabarit nécessitent d’adapter les contraintes et consultations. Cette distinction
-reprend la séparation du tutoriel entre proposition du LLM et décision humaine.
-
-Après exécution du notebook, reconstruire le brouillon et vérifier avec :
-
-  .venv/bin/python scripts/construire.py
+  .venv/bin/python scripts/rag.py
+  .venv/bin/python scripts/desenhar.py
   .venv/bin/python scripts/verifier.py
 
-Documentation officielle de l’API utilisée :
-https://ai.google.dev/gemini-api/docs/quickstart
-https://ai.google.dev/gemini-api/docs/structured-output
+Edit the ontology in Protege and run desenhar.py to update the three graphs.
+The existing MiniLM/Chroma RAG returns passages in memory. Only the local model,
+extraction and index cache is written; no query, report or result files are
+created. The example catalog selects five articles without removing other PDFs.
+
+Gemini remains optional. Configure .env from .env.example and explicitly run
+scripts/generer.py to call the API. It returns an answer in memory and does not
+modify the ontology. The default workflow does not call Gemini.
+
+On Windows, use .venv\Scripts\python.exe. The first run downloads MiniLM;
+subsequent runs reuse the local cache, which is ignored by Git.

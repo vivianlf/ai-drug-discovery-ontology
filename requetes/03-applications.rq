@@ -1,9 +1,0 @@
-PREFIX dd: <https://example.org/ia03/conception#>
-PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-SELECT ?publication ?approche ?application ?validation ?page
-WHERE {
-  ?constat dd:source ?publication ; dd:application ?application ; dd:pagePDF ?page .
-  OPTIONAL { ?constat dd:approche/rdfs:label ?approche }
-  OPTIONAL { ?constat dd:validation ?validation }
-}
-ORDER BY ?publication ?page

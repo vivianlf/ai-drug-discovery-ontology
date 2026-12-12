@@ -1,0 +1,78 @@
+[
+  {
+    "id": "scenario-01",
+    "question": "Which AI models can generate new molecules using the three-dimensional structure of a biological target, and which computational methods, molecular representations, and datasets do they use?",
+    "searches": [
+      {
+        "id": "targetdiff",
+        "sources": [
+          "P19"
+        ],
+        "query": "TargetDiff target aware molecule generation SE(3) equivariant neural network atom coordinates protein binding pocket diffusion CrossDocked2020 training dataset",
+        "k": 5
+      },
+      {
+        "id": "difflinker",
+        "sources": [
+          "P20"
+        ],
+        "query": "DiffLinker E(3) equivariant diffusion linker design protein pocket fragments 3D coordinates dataset",
+        "k": 5
+      },
+      {
+        "id": "reinvent-pdk1",
+        "sources": [
+          "P10"
+        ],
+        "query": "REINVENT case study PDK1 2XCH generated molecule Fig 5 structure based design",
+        "k": 5
+      },
+      {
+        "id": "difflinker-impdh",
+        "sources": [
+          "P20"
+        ],
+        "query": "DiffLinker IMPDH target protein compound 31 recovered Fig 4 generated molecule",
+        "k": 5
+      }
+    ]
+  },
+  {
+    "id": "scenario-02",
+    "question": "Which AI models and computational methods support molecular optimization using reinforcement learning, and how can they incorporate biological activity, ADMET properties, and synthetic feasibility as optimization objectives or design constraints?",
+    "searches": [
+      {
+        "id": "moldqn",
+        "sources": [
+          "P18"
+        ],
+        "query": "MolDQN deep Q learning reinforcement learning multi objective optimization QED logP synthetic accessibility chemical validity scaffold constraints",
+        "k": 5
+      },
+      {
+        "id": "reinvent",
+        "sources": [
+          "P10"
+        ],
+        "query": "REINVENT 4 reinforcement learning recurrent neural network SMILES scoring predictive models QSAR ADMET synthetic accessibility objectives constraints",
+        "k": 5
+      },
+      {
+        "id": "reinvent-scoring",
+        "sources": [
+          "P10"
+        ],
+        "query": "scoring components physico chemical properties QED logP solubility predictive models QSAR scikit learn RDKit reaction filters synthetic accessibility toxicity",
+        "k": 5
+      },
+      {
+        "id": "molgan",
+        "sources": [
+          "P17"
+        ],
+        "query": "MolGAN reinforcement learning reward network druglikeness solubility synthetic accessibility QM9",
+        "k": 5
+      }
+    ]
+  }
+]
